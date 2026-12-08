@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { BookOpenText } from "@phosphor-icons/react/dist/ssr"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 
@@ -55,6 +56,26 @@ export default function CertamenNiniBernardelloPage() {
               </div>
 
               <div className="space-y-8">
+                {/* Aviso: próxima publicación de la antología */}
+                <section className="relative overflow-hidden rounded-2xl border-2 border-[#E6D690] bg-gradient-to-br from-[#E6D690]/25 to-white p-5 sm:p-6 shadow-lg">
+                  <div className="flex flex-col sm:flex-row items-start gap-4">
+                    <div className="shrink-0 w-14 h-14 rounded-full bg-[#E6D690] flex items-center justify-center">
+                      <BookOpenText className="w-7 h-7 text-black" weight="duotone" />
+                    </div>
+                    <div>
+                      <span className="inline-flex mb-2 px-3 py-1 rounded-full bg-black text-[#E6D690] text-xs font-semibold tracking-wider uppercase">
+                        Próximamente
+                      </span>
+                      <h2 className="text-lg sm:text-xl font-semibold text-black mb-2">
+                        Edición de la antología con los trabajos ganadores
+                      </h2>
+                      <p className="text-black/80 leading-7">
+                        Próximamente se publicará la antología con los trabajos ganadores del certamen, para que esté disponible para toda la comunidad.
+                      </p>
+                    </div>
+                  </div>
+                </section>
+
                 {/* Categorías y extensión */}
                 <section className="rounded-2xl border border-[#E6D690] bg-white/90 backdrop-blur p-5 sm:p-6 shadow-sm">
                   <h2 className="text-lg sm:text-xl font-semibold text-black mb-3">Categorías y extensión de las obras</h2>
