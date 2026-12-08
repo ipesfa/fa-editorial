@@ -95,7 +95,6 @@ const todosLosLibros: Libro[] = [
       { tipo: "PDF", url: "/downloads/Materia-materiales-materialismo.pdf", size: "4.9MB" },
     ],
     openAccess: true,
-    publicado: false, // oculto: esperando autorización de firmas
   },
   {
     id: "4",
