@@ -2,6 +2,7 @@ import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { colecciones } from "@/data/colecciones"
+import { libros } from "@/data/libros"
 import {
   ArrowLeft,
   GraduationCap,
@@ -24,6 +25,13 @@ const iconMap = {
   "territorios-y-biodiversidad": Leaf,
   "educacion-en-debate": Lightbulb,
 }
+
+// Autores únicos del catálogo publicado, sin el rol entre paréntesis (ej. "(coordinador)")
+const totalAutores = new Set(
+  libros.flatMap((libro) =>
+    libro.autores.map((autor) => autor.replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase())
+  )
+).size
 
 export default function ColeccionesPage() {
   return (
@@ -132,13 +140,13 @@ export default function ColeccionesPage() {
               </div>
               <div className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-[#D4C078] mb-2">
-                  50+
+                  {libros.length}+
                 </div>
                 <div className="text-lg text-muted-foreground">Publicaciones</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-[#D4C078] mb-2">
-                  100+
+                  {totalAutores}+
                 </div>
                 <div className="text-lg text-muted-foreground">Autores</div>
               </div>
