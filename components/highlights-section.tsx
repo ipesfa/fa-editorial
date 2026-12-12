@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link"
 import Image from "next/image"
-import { Calendar, Globe, Sparkles, Download } from "lucide-react"
+import { ArrowRight, CalendarBlank, Globe, Sparkle, DownloadSimple } from "@phosphor-icons/react"
 import { libros } from "@/data/libros"
 
 export function HighlightsSection() {
@@ -88,7 +88,7 @@ export function HighlightsSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 pt-6 sm:pt-8 border-t border-gray-200/50">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                    <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" />
+                    <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
                   </div>
                   <div>
                     <span className="text-gray-500 text-xs sm:text-sm font-medium">Idioma</span>
@@ -97,7 +97,7 @@ export function HighlightsSection() {
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                    <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" />
+                    <CalendarBlank className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
                   </div>
                   <div>
                     <span className="text-gray-500 text-xs sm:text-sm font-medium">Año</span>
@@ -107,7 +107,7 @@ export function HighlightsSection() {
                 {latestBook.coleccion && (
                   <div className="flex items-center gap-3 sm:col-span-2 lg:col-span-1">
                     <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" />
+                      <Sparkle className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
                     </div>
                     <div>
                       <span className="text-gray-500 text-xs sm:text-sm font-medium">Colección</span>
@@ -124,10 +124,7 @@ export function HighlightsSection() {
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium disabled:pointer-events-none disabled:opacity-50 border shadow-xs h-11 sm:h-12 has-[&>svg]:px-4 border-black text-black hover:bg-[#E6D690] hover:border-[#E6D690] hover:text-black transition-all duration-300 px-6 sm:px-8 py-3 text-sm sm:text-base bg-transparent rounded-none tracking-wide hover:shadow-lg hover:-translate-y-0.5"
                 >
                   Ver detalles
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right">
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 
                 {latestBook.openAccess && latestBook.formatos && (
@@ -135,7 +132,7 @@ export function HighlightsSection() {
                     href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${latestBook.formatos[0].url}`}
                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium disabled:pointer-events-none disabled:opacity-50 border shadow-xs h-11 sm:h-12 has-[&>svg]:px-4 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 px-6 sm:px-8 py-3 text-sm sm:text-base bg-white rounded-none tracking-wide hover:shadow-lg hover:-translate-y-0.5"
                   >
-                    <Download className="w-4 h-4" />
+                    <DownloadSimple className="w-4 h-4" />
                     Descargar PDF
                     {latestBook.formatos[0].size && (
                       <span className="text-xs opacity-75">({latestBook.formatos[0].size})</span>

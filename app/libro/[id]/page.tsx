@@ -3,8 +3,9 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ArrowLeft, Download, Share2, BookOpen, Calendar, Users } from "lucide-react"
+import { ArrowLeft, DownloadSimple, ShareNetwork, BookOpen, CalendarBlank, Users } from "@phosphor-icons/react/dist/ssr"
 import type { Metadata } from "next"
 import { libros, type Libro } from "@/data/libros"
 import { SITE_NAME, SITE_URL, resumir } from "@/lib/site"
@@ -101,13 +102,6 @@ export default async function BookPage({ params }: BookPageProps) {
     notFound()
   }
 
-  const menuItems = [
-    { name: "Inicio", href: "/" },
-    { name: "Quienes somos", href: "/quienes-somos" },
-    { name: "Catálogo", href: "/catalogo" },
-    { name: "Colecciones", href: "/colecciones" },
-    { name: "Envío de proyectos", href: "/envio-proyectos" },
-  ]
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#E6D690' }}>
@@ -116,52 +110,7 @@ export default async function BookPage({ params }: BookPageProps) {
         // "<" escapado para que el texto del resumen no pueda cerrar la etiqueta <script>
         dangerouslySetInnerHTML={{ __html: JSON.stringify(libroJsonLd(libro)).replace(/</g, "\\u003c") }}
       />
-      {/* Header específico para página del libro */}
-      <header className="sticky top-0 z-50 w-full border-b border-[#D4C078] backdrop-blur-sm" style={{ backgroundColor: '#E6D690' }}>
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center space-x-2 sm:space-x-3">
-              <Image
-                src="/fa-editorial-logo.png"
-                alt="FA Editorial Logo"
-                width={32}
-                height={32}
-                className="w-6 h-6 sm:w-8 sm:h-8 object-contain"
-              />
-              <span className="font-light text-lg sm:text-xl text-black tracking-wide">EDITORIAL</span>
-            </Link>
-
-            <nav className="hidden md:flex items-center space-x-8" aria-label="Menú principal">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-black hover:text-white transition-colors duration-200 text-sm font-medium tracking-wide"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center">
-              <Link
-                href="/catalogo#buscar"
-                className="text-black hover:text-white transition-colors duration-200"
-                aria-label="Buscar en el catálogo"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <SiteHeader variante="claro" />
 
       <main id="contenido" tabIndex={-1} className="py-8 sm:py-12" style={{ backgroundColor: '#E6D690' }}>
         <div className="container mx-auto px-4">
@@ -172,7 +121,7 @@ export default async function BookPage({ params }: BookPageProps) {
                 href="/catalogo"
                 className="inline-flex items-center text-black hover:text-white transition-colors duration-200 text-sm sm:text-base"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" />
+                <ArrowLeft className="w-4 h-4 mr-2" weight="light" />
                 Volver al catálogo
               </Link>
             </div>
@@ -203,7 +152,7 @@ export default async function BookPage({ params }: BookPageProps) {
               {/* Autores */}
               <div className="max-w-2xl mx-auto text-center px-4">
                 <p className="flex items-center justify-center gap-2 text-sm sm:text-base text-black/80">
-                  <Users className="w-4 h-4 shrink-0 text-black/60" />
+                  <Users className="w-4 h-4 shrink-0 text-black/60" weight="light" />
                   <span>{libro.autores.join(", ")}</span>
                 </p>
               </div>
@@ -211,13 +160,13 @@ export default async function BookPage({ params }: BookPageProps) {
               {/* Metadatos livianos */}
               <div className="flex flex-wrap justify-center gap-2 mb-6 sm:mb-8">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-black/20 px-3 py-1 text-xs sm:text-sm text-black/70">
-                  <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <CalendarBlank className="w-3 h-3 sm:w-3.5 sm:h-3.5" weight="light" />
                   {libro.anio}
                 </span>
 
                 {libro.coleccion && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-black/20 px-3 py-1 text-xs sm:text-sm text-black/70">
-                    <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" weight="light" />
                     {libro.coleccion}
                   </span>
                 )}
@@ -274,12 +223,12 @@ export default async function BookPage({ params }: BookPageProps) {
                           >
                             {formato.tipo === "EPUB" ? (
                               <div className="flex items-center">
-                                <Download className="w-4 h-4 mr-2" />
+                                <DownloadSimple className="w-4 h-4 mr-2" />
                                 {formato.tipo} - {formato.size}
                               </div>
                             ) : (
                               <Link href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${formato.url}`}>
-                                <Download className="w-4 h-4 mr-2" />
+                                <DownloadSimple className="w-4 h-4 mr-2" />
                                 Descargar {formato.tipo}
                                 {formato.size && (
                                   <span className="ml-2 text-xs opacity-75">({formato.size})</span>
@@ -296,7 +245,7 @@ export default async function BookPage({ params }: BookPageProps) {
                       size="lg"
                       className="border-black text-black hover:bg-black hover:text-[#E6D690] transition-all duration-300 text-sm sm:text-base"
                     >
-                      <Share2 className="w-4 h-4 mr-2" />
+                      <ShareNetwork className="w-4 h-4 mr-2" />
                       Compartir
                     </Button>
                   </div>

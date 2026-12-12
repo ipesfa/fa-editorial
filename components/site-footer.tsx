@@ -1,6 +1,5 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Mail, MapPin } from "lucide-react"
 
 export function SiteFooter() {
   return (

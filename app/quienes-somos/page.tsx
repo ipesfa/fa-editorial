@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ArrowLeft, Users, BookOpen, Award, Globe, Eye, Share2, Monitor } from "lucide-react"
+import { ArrowLeft, Users, BookOpen, Medal, Globe, Eye, ShareNetwork, Monitor } from "@phosphor-icons/react/dist/ssr"
 
 export const metadata = pageMetadata({
   title: "Quiénes somos",
@@ -24,7 +24,7 @@ export default function QuienesSomosPage() {
                 href="/"
                 className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors duration-200"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" />
+                <ArrowLeft className="w-4 h-4 mr-2" weight="light" />
                 Volver al inicio
               </Link>
             </div>
@@ -47,8 +47,8 @@ export default function QuienesSomosPage() {
               <div className="bg-gradient-to-r from-gray-50 to-white rounded-3xl p-8 lg:p-12">
                 <div className="max-w-4xl mx-auto">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                      <Eye className="w-6 h-6 text-black" />
+                    <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                      <Eye className="w-6 h-6 text-black" weight="duotone" />
                     </div>
                     <h2 className="font-serif text-3xl font-bold text-foreground">
                       Nuestro Propósito
@@ -68,8 +68,8 @@ export default function QuienesSomosPage() {
               {/* El libro como dispositivo mediador */}
               <div>
                 <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                    <BookOpen className="w-6 h-6 text-black" />
+                  <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                    <BookOpen className="w-6 h-6 text-black" weight="duotone" />
                   </div>
                   <h2 className="font-serif text-3xl font-bold text-foreground">
                     El Libro como Dispositivo Mediador
@@ -89,8 +89,8 @@ export default function QuienesSomosPage() {
               <div className="bg-gradient-to-r from-gray-50 to-white rounded-3xl p-8 lg:p-12">
                 <div className="max-w-4xl mx-auto">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                      <Award className="w-6 h-6 text-black" />
+                    <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                      <Medal className="w-6 h-6 text-black" weight="duotone" />
                     </div>
                     <h2 className="font-serif text-3xl font-bold text-foreground">
                       Proceso de Evaluación Académica
@@ -107,8 +107,8 @@ export default function QuienesSomosPage() {
               {/* Publicaciones digitales */}
               <div>
                 <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                    <Monitor className="w-6 h-6 text-black" />
+                  <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                    <Monitor className="w-6 h-6 text-black" weight="duotone" />
                   </div>
                   <h2 className="font-serif text-3xl font-bold text-foreground">
                     Publicaciones Digitales y Gratuitas
@@ -131,8 +131,8 @@ export default function QuienesSomosPage() {
               <div className="bg-black text-white rounded-3xl p-8 lg:p-12 text-center">
                 <div className="max-w-4xl mx-auto">
                   <div className="flex items-center justify-center mb-6">
-                    <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                      <Share2 className="w-6 h-6 text-black" />
+                    <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                      <ShareNetwork className="w-6 h-6 text-black" weight="duotone" />
                     </div>
                     <h2 className="font-serif text-3xl font-bold">
                       Nuestra Filosofía
@@ -149,8 +149,8 @@ export default function QuienesSomosPage() {
             <div className="bg-gradient-to-r from-gray-50 to-white rounded-3xl p-8 lg:p-12">
               <div className="max-w-4xl mx-auto">
                 <div className="flex items-center mb-8">
-                  <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                    <Users className="w-6 h-6 text-black" />
+                  <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                    <Users className="w-6 h-6 text-black" weight="duotone" />
                   </div>
                   <h2 className="font-serif text-3xl font-bold text-foreground">
                     Nuestro Equipo
@@ -180,8 +180,8 @@ export default function QuienesSomosPage() {
             {/* Contacto */}
             <div className="text-center mt-16">
               <div className="flex items-center justify-center mb-6">
-                <div className="w-12 h-12 bg-[#D4C078] rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
-                  <Globe className="w-6 h-6 text-black" />
+                <div className="w-12 h-12 bg-[#E6D690] rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                  <Globe className="w-6 h-6 text-black" weight="duotone" />
                 </div>
                 <h2 className="font-serif text-3xl font-bold text-foreground">
                   Contacto

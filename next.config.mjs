@@ -2,7 +2,7 @@
 const nextConfig = {
   // Optimizaciones de rendimiento
   experimental: {
-    optimizePackageImports: ['lucide-react'],
+    optimizePackageImports: ['@phosphor-icons/react'],
   },
   // Optimización de imágenes
   images: {

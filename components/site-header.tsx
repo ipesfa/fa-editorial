@@ -2,84 +2,119 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { Menu, X, Search } from "lucide-react"
+import { List, X, MagnifyingGlass } from "@phosphor-icons/react"
 
-export function SiteHeader() {
+const menuItems = [
+  { name: "Inicio", href: "/" },
+  { name: "Quienes somos", href: "/quienes-somos" },
+  { name: "Catálogo", href: "/catalogo" },
+  { name: "Colecciones", href: "/colecciones" },
+  { name: "Envío de proyectos", href: "/envio-proyectos" },
+  { name: "Certamen", href: "/certamen-nini-bernardello" },
+]
+
+// "oscuro": header negro del sitio. "claro": header dorado de la ficha del libro.
+const estilos = {
+  oscuro: {
+    header: "bg-black border-gray-800",
+    logo: "/fa-blanco2.png",
+    marca: "text-[#E6D690]",
+    link: "text-gray-300 hover:text-[#E6D690]",
+    linkActivo: "text-[#E6D690]",
+    icono: "text-gray-300 hover:text-[#E6D690]",
+    menuMovil: "border-gray-800 bg-black/95",
+    linkMovil: "text-gray-300 hover:text-[#E6D690] hover:bg-gray-800/50",
+    linkMovilActivo: "text-[#E6D690] bg-gray-800/50",
+  },
+  claro: {
+    header: "bg-[#E6D690] border-[#D4C078]",
+    logo: "/fa-editorial-logo.png",
+    marca: "text-black",
+    link: "text-black/80 hover:text-white",
+    linkActivo: "text-black underline underline-offset-8 decoration-black/40",
+    icono: "text-black hover:text-white",
+    menuMovil: "border-[#D4C078] bg-[#E6D690]",
+    linkMovil: "text-black/80 hover:text-black hover:bg-[#D4C078]/50",
+    linkMovilActivo: "text-black bg-[#D4C078]/50",
+  },
+}
+
+interface SiteHeaderProps {
+  variante?: keyof typeof estilos
+}
+
+export function SiteHeader({ variante = "oscuro" }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const e = estilos[variante]
+
+  // Las fichas de libros (/libro/...) marcan "Catálogo" como página actual
+  const esActivo = (href: string) => {
+    if (href === "/") return pathname === "/"
+    if (href === "/catalogo" && pathname.startsWith("/libro/")) return true
+    return pathname.startsWith(href)
+  }
 
   // Cerrar el menú móvil con la tecla Escape
   useEffect(() => {
     if (!isMenuOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMenuOpen(false)
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setIsMenuOpen(false)
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [isMenuOpen])
 
-  const menuItems = [
-    { name: "Inicio", href: "/" },
-    { name: "Quienes somos", href: "/quienes-somos" },
-    { name: "Catálogo", href: "/catalogo" },
-    { name: "Colecciones", href: "/colecciones" },
-    { name: "Envío de proyectos", href: "/envio-proyectos" },
-  ]
-
   return (
-    <header className="sticky top-0 z-50 w-full bg-black border-b border-gray-800 backdrop-blur-sm">
+    <header className={`sticky top-0 z-50 w-full border-b backdrop-blur-sm ${e.header}`}>
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex h-14 sm:h-16 items-center justify-between">
           {/* Logo y marca */}
           <Link href="/" className="flex items-center space-x-2 sm:space-x-3">
             <Image
-              src="/fa-blanco2.png"
+              src={e.logo}
               alt="FA Editorial Logo"
               width={32}
               height={32}
               className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 object-contain"
             />
-            <span className="font-light text-base sm:text-lg md:text-xl text-[#E6D690] tracking-wide">EDITORIAL</span>
+            <span className={`font-light text-base sm:text-lg md:text-xl tracking-wide ${e.marca}`}>EDITORIAL</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-            <nav className="flex items-center space-x-6 xl:space-x-8" aria-label="Menú principal">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-300 hover:text-[#E6D690] transition-colors duration-200 text-sm font-medium tracking-wide"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-
-            <Link
-              href="/certamen-nini-bernardello"
-              className="inline-flex items-center justify-center rounded-xl border border-[#E6D690] px-4 py-2 text-sm font-semibold tracking-wide text-[#E6D690] hover:bg-[#E6D690] hover:text-black transition-colors shadow-sm"
-            >
-              Certamen
-            </Link>
-          </div>
+          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8" aria-label="Menú principal">
+            {menuItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={esActivo(item.href) ? "page" : undefined}
+                className={`transition-colors duration-200 text-sm font-medium tracking-wide ${
+                  esActivo(item.href) ? e.linkActivo : e.link
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-3 sm:space-x-4 lg:hidden">
             {/* Botón de búsqueda para móvil */}
             <Link
               href="/catalogo#buscar"
-              className="text-gray-300 hover:text-[#E6D690] transition-colors duration-200 lg:hidden p-2"
+              className={`transition-colors duration-200 p-2 ${e.icono}`}
               aria-label="Buscar en el catálogo"
             >
-              <Search className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              <MagnifyingGlass className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </Link>
 
             {/* Botón de menú hamburguesa */}
             <button
               type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden text-gray-300 hover:text-[#E6D690] transition-colors duration-200 p-2"
+              className={`transition-colors duration-200 p-2 ${e.icono}`}
               aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={isMenuOpen}
               aria-controls="menu-movil"
@@ -87,34 +122,29 @@ export function SiteHeader() {
               {isMenuOpen ? (
                 <X className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+                <List className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Menu - Mejorado */}
+        {/* Mobile Navigation Menu */}
         {isMenuOpen && (
-          <div id="menu-movil" className="lg:hidden border-t border-gray-800 bg-black/95 backdrop-blur-sm">
+          <div id="menu-movil" className={`lg:hidden border-t backdrop-blur-sm ${e.menuMovil}`}>
             <nav className="px-4 py-4 space-y-1" aria-label="Menú principal">
               {menuItems.map((item) => (
                 <Link
-                  key={item.name}
+                  key={item.href}
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="block text-gray-300 hover:text-[#E6D690] hover:bg-gray-800/50 transition-all duration-200 text-base font-medium tracking-wide py-3 px-3 rounded-lg"
+                  aria-current={esActivo(item.href) ? "page" : undefined}
+                  className={`block transition-all duration-200 text-base font-medium tracking-wide py-3 px-3 rounded-lg ${
+                    esActivo(item.href) ? e.linkMovilActivo : e.linkMovil
+                  }`}
                 >
                   {item.name}
                 </Link>
               ))}
-
-              <Link
-                href="/certamen-nini-bernardello"
-                onClick={() => setIsMenuOpen(false)}
-                className="block text-black bg-[#E6D690] hover:bg-[#E6D690]/90 transition-colors duration-200 text-base font-semibold tracking-wide py-3 px-3 rounded-lg"
-              >
-                Certamen
-              </Link>
             </nav>
           </div>
         )}

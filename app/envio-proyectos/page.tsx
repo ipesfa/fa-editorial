@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ArrowLeft, Mail, FileText, Download, Send } from "lucide-react"
+import { ArrowLeft, Envelope, FileText, DownloadSimple, PaperPlaneTilt } from "@phosphor-icons/react/dist/ssr"
 
 export const metadata = pageMetadata({
   title: "Cómo publicar",
@@ -24,7 +24,7 @@ export default function EnvioProyectosPage() {
                 href="/"
                 className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors duration-200"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" />
+                <ArrowLeft className="w-4 h-4 mr-2" weight="light" />
                 Volver al inicio
               </Link>
             </div>
@@ -52,8 +52,8 @@ export default function EnvioProyectosPage() {
             {/* Formulario Simplificado */}
             <div className="bg-white rounded-3xl shadow-lg p-8 lg:p-12 mb-12">
               <div className="text-center mb-8">
-                <div className="w-16 h-16 bg-[#D4C078] rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <FileText className="w-8 h-8 text-black" />
+                <div className="w-16 h-16 bg-[#E6D690] rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <FileText className="w-8 h-8 text-black" weight="duotone" />
                 </div>
                 <h2 className="font-serif text-3xl font-bold text-foreground mb-2">
                   FA Ediciones
@@ -77,14 +77,14 @@ export default function EnvioProyectosPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 bg-black text-white px-8 py-4 text-base font-semibold hover:bg-[#D4C078] hover:text-black transition-all duration-300 tracking-wide rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                   >
-                    <Download className="w-5 h-5" />
+                    <DownloadSimple className="w-5 h-5" />
                     Descargar formulario
                   </a>
                   <a
                     href="mailto:faeditorial@ipesfa-ushuaia.edu.ar"
                     className="inline-flex items-center justify-center gap-2 bg-[#D4C078] text-black px-8 py-4 text-base font-semibold hover:bg-[#B8A868] transition-all duration-300 tracking-wide rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                   >
-                    <Send className="w-5 h-5" />
+                    <PaperPlaneTilt className="w-5 h-5" />
                     Enviar propuesta
                   </a>
                 </div>
@@ -97,8 +97,8 @@ export default function EnvioProyectosPage() {
             {/* Información adicional */}
             <div className="bg-gradient-to-r from-gray-50 to-white rounded-3xl p-8 lg:p-12 text-center">
               <div className="max-w-2xl mx-auto">
-                <div className="w-16 h-16 bg-[#D4C078] rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <Mail className="w-8 h-8 text-black" />
+                <div className="w-16 h-16 bg-[#E6D690] rounded-full mx-auto mb-6 flex items-center justify-center">
+                  <Envelope className="w-8 h-8 text-black" weight="duotone" />
                 </div>
                 <h2 className="font-serif text-2xl lg:text-3xl font-bold text-foreground mb-4">
                   ¿Tenés alguna pregunta?
@@ -111,7 +111,7 @@ export default function EnvioProyectosPage() {
                   href="mailto:faeditorial@ipesfa-ushuaia.edu.ar"
                   className="inline-flex items-center justify-center gap-2 bg-black text-white px-6 py-3 text-base font-semibold hover:bg-[#D4C078] hover:text-black transition-all duration-300 tracking-wide rounded-lg"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Envelope className="w-4 h-4" />
                   Contactar por email
                 </a>
               </div>

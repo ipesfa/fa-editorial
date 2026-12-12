@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Search, Filter, BookOpen, Download, Eye } from 'lucide-react';
+import { MagnifyingGlass, BookOpen, DownloadSimple, Eye } from '@phosphor-icons/react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -74,7 +74,7 @@ export default function CatalogoPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
                 {/* Búsqueda */}
                 <div className="relative sm:col-span-2 lg:col-span-1" role="search">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" aria-hidden="true" />
+                  <MagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" aria-hidden="true" />
                   <Input
                     id="buscar"
                     type="search"
@@ -187,7 +187,7 @@ export default function CatalogoPage() {
           <div className="container mx-auto px-4">
             {filteredBooks.length === 0 ? (
               <div className="text-center py-12 sm:py-16">
-                <BookOpen className="w-12 h-12 sm:w-16 sm:h-16 text-gray-300 mx-auto mb-4" />
+                <BookOpen className="w-12 h-12 sm:w-16 sm:h-16 text-gray-300 mx-auto mb-4" weight="light" />
                 <h3 className="text-lg sm:text-xl font-semibold text-gray-600 mb-2">
                   No se encontraron resultados
                 </h3>
@@ -259,7 +259,7 @@ export default function CatalogoPage() {
                           {libro.formatos && libro.formatos.length > 0 && (
                             <Button size="sm" variant="outline" className="border-[#E6D690] text-[#E6D690] hover:bg-[#E6D690] hover:text-black text-xs sm:text-sm" asChild>
                               <Link href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${libro.formatos[0].url}`}>
-                                <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
+                                <DownloadSimple className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
                                 Descargar
                                 {libro.formatos[0].size && (
                                   <span className="ml-1 text-xs opacity-75">({libro.formatos[0].size})</span>
