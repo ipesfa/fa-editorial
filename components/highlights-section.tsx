@@ -44,7 +44,7 @@ export function HighlightsSection() {
                 <div className="relative group cursor-pointer">
                   <div className="aspect-[707/1000] relative bg-white border border-gray-200/50 rounded-lg shadow-lg z-30 transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2 sm:group-hover:-translate-y-4 group-hover:rotate-1 sm:group-hover:rotate-3 overflow-hidden">
                     <Image
-                      src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${latestBook.portada}`}
+                      src={latestBook.portada}
                       alt={`Portada de ${latestBook.titulo}`}
                       width={420}
                       height={560}
@@ -129,7 +129,7 @@ export function HighlightsSection() {
                 
                 {latestBook.openAccess && latestBook.formatos && (
                   <Link
-                    href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${latestBook.formatos[0].url}`}
+                    href={latestBook.formatos[0].url}
                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium disabled:pointer-events-none disabled:opacity-50 border shadow-xs h-11 sm:h-12 has-[&>svg]:px-4 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 px-6 sm:px-8 py-3 text-sm sm:text-base bg-white rounded-none tracking-wide hover:shadow-lg hover:-translate-y-0.5"
                   >
                     <DownloadSimple className="w-4 h-4" />

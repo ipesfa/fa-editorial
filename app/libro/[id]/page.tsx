@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ArrowLeft, DownloadSimple, ShareNetwork, BookOpen, CalendarBlank, Users } from "@phosphor-icons/react/dist/ssr"
+import { ShareButton } from "@/components/share-button"
+import { ArrowLeft, DownloadSimple, BookOpen, CalendarBlank, Users } from "@phosphor-icons/react/dist/ssr"
 import type { Metadata } from "next"
 import { libros, type Libro } from "@/data/libros"
 import { SITE_NAME, SITE_URL, resumir } from "@/lib/site"
@@ -132,7 +133,7 @@ export default async function BookPage({ params }: BookPageProps) {
               <div className="w-64 sm:w-80 max-w-full">
                 <div className="aspect-[707/1000] w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${libro.portada || "/placeholder.svg"}`}
+                    src={libro.portada || "/placeholder.svg"}
                     alt={`Portada de ${libro.titulo}`}
                     width={320}
                     height={453}
@@ -213,41 +214,27 @@ export default async function BookPage({ params }: BookPageProps) {
                           <Button
                             key={formato.tipo}
                             size="lg"
-                            className={`border border-black transition-all duration-300 text-sm sm:text-base ${
-                              formato.tipo === "EPUB" 
-                                ? "bg-gray-300 text-gray-500 cursor-not-allowed" 
-                                : "bg-black hover:bg-white hover:text-black text-[#E6D690]"
-                            }`}
-                            disabled={formato.tipo === "EPUB"}
-                            asChild={formato.tipo !== "EPUB"}
+                            className="border border-black transition-all duration-300 text-sm sm:text-base bg-black hover:bg-white hover:text-black text-[#E6D690]"
+                            asChild
                           >
-                            {formato.tipo === "EPUB" ? (
-                              <div className="flex items-center">
-                                <DownloadSimple className="w-4 h-4 mr-2" />
-                                {formato.tipo} - {formato.size}
-                              </div>
-                            ) : (
-                              <Link href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${formato.url}`}>
-                                <DownloadSimple className="w-4 h-4 mr-2" />
-                                Descargar {formato.tipo}
-                                {formato.size && (
-                                  <span className="ml-2 text-xs opacity-75">({formato.size})</span>
-                                )}
-                              </Link>
-                            )}
+                            <Link href={formato.url}>
+                              <DownloadSimple className="w-4 h-4 mr-2" aria-hidden="true" />
+                              Descargar {formato.tipo}
+                              {formato.size && (
+                                <span className="ml-2 text-xs opacity-75">({formato.size})</span>
+                              )}
+                            </Link>
                           </Button>
                         ))}
                       </div>
                     )}
 
-                    <Button
-                      variant="outline"
-                      size="lg"
+                    <ShareButton
+                      url={`${SITE_URL}/libro/${libro.id}`}
+                      title={libro.titulo}
+                      text={`${libro.titulo} — ${SITE_NAME}`}
                       className="border-black text-black hover:bg-black hover:text-[#E6D690] transition-all duration-300 text-sm sm:text-base"
-                    >
-                      <ShareNetwork className="w-4 h-4 mr-2" />
-                      Compartir
-                    </Button>
+                    />
                   </div>
                 </div>
               </div>

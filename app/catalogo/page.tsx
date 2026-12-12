@@ -27,6 +27,9 @@ export default function CatalogoPage() {
     }
   }, []);
 
+  // El filtro "EPUB disponible" solo aparece si hay algún libro con EPUB
+  const hayEpub = libros.some((libro) => libro.formatos?.some((f) => f.tipo === 'EPUB'));
+
   // Obtener años únicos de los libros
   const years = useMemo(() => {
     const uniqueYears = [...new Set(libros.map(libro => libro.anio))];
@@ -125,7 +128,7 @@ export default function CatalogoPage() {
                     <SelectItem value="all">Todos los formatos</SelectItem>
                     <SelectItem value="open-access">Acceso abierto</SelectItem>
                     <SelectItem value="pdf">PDF disponible</SelectItem>
-                    <SelectItem value="epub">EPUB disponible</SelectItem>
+                    {hayEpub && <SelectItem value="epub">EPUB disponible</SelectItem>}
                   </SelectContent>
                 </Select>
 
@@ -258,7 +261,7 @@ export default function CatalogoPage() {
                           
                           {libro.formatos && libro.formatos.length > 0 && (
                             <Button size="sm" variant="outline" className="border-[#E6D690] text-[#E6D690] hover:bg-[#E6D690] hover:text-black text-xs sm:text-sm" asChild>
-                              <Link href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${libro.formatos[0].url}`}>
+                              <Link href={libro.formatos[0].url}>
                                 <DownloadSimple className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
                                 Descargar
                                 {libro.formatos[0].size && (

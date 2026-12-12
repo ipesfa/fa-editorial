@@ -35,7 +35,6 @@ const todosLosLibros: Libro[] = [
     paginas: 65,
     formatos: [
       { tipo: "PDF", url: "/downloads/FAREROS.pdf", size: "9.4MB" },
-      { tipo: "EPUB", url: "/downloads/FAREROS.epub", size: "No disponible" },
     ],
     openAccess: true,
   },
