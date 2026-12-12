@@ -27,7 +27,7 @@ export default function FAEditorialHomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         {/* Hero Section - Optimizado para móvil */}
         <section className="relative bg-white py-8 sm:py-12 lg:py-16 min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center">
           <div className="container mx-auto px-4 sm:px-6">

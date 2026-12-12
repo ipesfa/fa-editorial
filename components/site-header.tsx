@@ -2,11 +2,21 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Menu, X, Search } from "lucide-react"
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  // Cerrar el menú móvil con la tecla Escape
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false)
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => document.removeEventListener("keydown", onKeyDown)
+  }, [isMenuOpen])
 
   const menuItems = [
     { name: "Inicio", href: "/" },
@@ -34,7 +44,7 @@ export function SiteHeader() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-            <nav className="flex items-center space-x-6 xl:space-x-8">
+            <nav className="flex items-center space-x-6 xl:space-x-8" aria-label="Menú principal">
               {menuItems.map((item) => (
                 <Link
                   key={item.name}
@@ -57,20 +67,27 @@ export function SiteHeader() {
           {/* Mobile Menu Button */}
           <div className="flex items-center space-x-3 sm:space-x-4">
             {/* Botón de búsqueda para móvil */}
-            <button className="text-gray-300 hover:text-[#E6D690] transition-colors duration-200 lg:hidden p-2">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5" />
-            </button>
-            
+            <Link
+              href="/catalogo#buscar"
+              className="text-gray-300 hover:text-[#E6D690] transition-colors duration-200 lg:hidden p-2"
+              aria-label="Buscar en el catálogo"
+            >
+              <Search className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+            </Link>
+
             {/* Botón de menú hamburguesa */}
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="lg:hidden text-gray-300 hover:text-[#E6D690] transition-colors duration-200 p-2"
-              aria-label="Toggle menu"
+              aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={isMenuOpen}
+              aria-controls="menu-movil"
             >
               {isMenuOpen ? (
-                <X className="w-5 h-5 sm:w-6 sm:h-6" />
+                <X className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -78,8 +95,8 @@ export function SiteHeader() {
 
         {/* Mobile Navigation Menu - Mejorado */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t border-gray-800 bg-black/95 backdrop-blur-sm">
-            <nav className="px-4 py-4 space-y-1">
+          <div id="menu-movil" className="lg:hidden border-t border-gray-800 bg-black/95 backdrop-blur-sm">
+            <nav className="px-4 py-4 space-y-1" aria-label="Menú principal">
               {menuItems.map((item) => (
                 <Link
                   key={item.name}

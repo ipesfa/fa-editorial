@@ -479,3 +479,11 @@ html {
     transition: none;
   }
 }
+
+/* Destino del link "Saltar al contenido": deja espacio para el header fijo y no muestra borde de foco */
+#contenido {
+  scroll-margin-top: 4.5rem;
+}
+#contenido:focus {
+  outline: none;
+}

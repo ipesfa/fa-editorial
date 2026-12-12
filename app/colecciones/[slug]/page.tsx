@@ -69,7 +69,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="py-8">
+      <main id="contenido" tabIndex={-1} className="py-8">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             {/* Breadcrumb */}

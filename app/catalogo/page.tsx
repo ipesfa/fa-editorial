@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { libros, Libro } from '@/data/libros';
@@ -19,6 +19,13 @@ export default function CatalogoPage() {
   const [selectedCollection, setSelectedCollection] = useState<string>('all');
   const [selectedYear, setSelectedYear] = useState<string>('all');
   const [selectedFormat, setSelectedFormat] = useState<string>('all');
+
+  // Al llegar desde el botón de búsqueda del header (/catalogo#buscar), poner el foco en el buscador
+  useEffect(() => {
+    if (window.location.hash === '#buscar') {
+      document.getElementById('buscar')?.focus();
+    }
+  }, []);
 
   // Obtener años únicos de los libros
   const years = useMemo(() => {
@@ -48,7 +55,7 @@ export default function CatalogoPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-white">
+      <main id="contenido" tabIndex={-1} className="min-h-screen bg-white">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-[#E6D690]/20 to-white py-12 sm:py-16 lg:py-20">
           <div className="container mx-auto px-4">
@@ -66,9 +73,12 @@ export default function CatalogoPage() {
             <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 mb-6 sm:mb-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
                 {/* Búsqueda */}
-                <div className="relative sm:col-span-2 lg:col-span-1">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <div className="relative sm:col-span-2 lg:col-span-1" role="search">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" aria-hidden="true" />
                   <Input
+                    id="buscar"
+                    type="search"
+                    aria-label="Buscar libros por título, autor o temática"
                     placeholder="Buscar libros, autores..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -78,7 +88,7 @@ export default function CatalogoPage() {
 
                 {/* Filtro por Colección */}
                 <Select value={selectedCollection} onValueChange={setSelectedCollection}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Filtrar por colección">
                     <SelectValue placeholder="Todas las colecciones" />
                   </SelectTrigger>
                   <SelectContent>
@@ -93,7 +103,7 @@ export default function CatalogoPage() {
 
                 {/* Filtro por Año */}
                 <Select value={selectedYear} onValueChange={setSelectedYear}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Filtrar por año">
                     <SelectValue placeholder="Todos los años" />
                   </SelectTrigger>
                   <SelectContent>
@@ -108,7 +118,7 @@ export default function CatalogoPage() {
 
                 {/* Filtro por Formato */}
                 <Select value={selectedFormat} onValueChange={setSelectedFormat}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Filtrar por formato">
                     <SelectValue placeholder="Todos los formatos" />
                   </SelectTrigger>
                   <SelectContent>
@@ -118,6 +128,11 @@ export default function CatalogoPage() {
                     <SelectItem value="epub">EPUB disponible</SelectItem>
                   </SelectContent>
                 </Select>
+
+                {/* Anuncia la cantidad de resultados a lectores de pantalla al filtrar */}
+                <p className="sr-only" aria-live="polite">
+                  {filteredBooks.length === 1 ? '1 libro encontrado' : `${filteredBooks.length} libros encontrados`}
+                </p>
 
                 {/* Botón Limpiar Filtros */}
                 <Button

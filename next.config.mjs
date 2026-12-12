@@ -12,6 +12,25 @@ const nextConfig = {
   },
   // Compresión
   compress: true,
+  // Headers de seguridad básicos para todas las rutas.
+  // (HSTS ya lo agrega Vercel. No se usa CSP para no arriesgar romper imágenes o scripts.)
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          // Evita que el navegador "adivine" el tipo de archivo
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // Solo el propio sitio puede mostrar estas páginas dentro de un iframe
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // Al seguir un enlace externo se envía solo el dominio, no la URL completa
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // El sitio no usa cámara, micrófono ni ubicación
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ]
+  },
   // Compatibilidad: las rutas vivían antes bajo /fa-editorial/*
   async redirects() {
     return [

@@ -76,7 +76,16 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#E6D690" />
         <meta name="msapplication-tap-highlight" content="no" />
       </head>
-      <body className="font-poppins">{children}</body>
+      <body className="font-poppins">
+        {/* Visible solo al navegar con teclado (Tab): permite saltear el menú */}
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#E6D690] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-black"
+        >
+          Saltar al contenido
+        </a>
+        {children}
+      </body>
     </html>
   )
 }

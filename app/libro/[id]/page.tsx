@@ -131,7 +131,7 @@ export default async function BookPage({ params }: BookPageProps) {
               <span className="font-light text-lg sm:text-xl text-black tracking-wide">EDITORIAL</span>
             </Link>
 
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden md:flex items-center space-x-8" aria-label="Menú principal">
               {menuItems.map((item) => (
                 <Link
                   key={item.name}
@@ -144,8 +144,12 @@ export default async function BookPage({ params }: BookPageProps) {
             </nav>
 
             <div className="flex items-center">
-              <button className="text-black hover:text-white transition-colors duration-200">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <Link
+                href="/catalogo#buscar"
+                className="text-black hover:text-white transition-colors duration-200"
+                aria-label="Buscar en el catálogo"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -153,13 +157,13 @@ export default async function BookPage({ params }: BookPageProps) {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                   />
                 </svg>
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="py-8 sm:py-12" style={{ backgroundColor: '#E6D690' }}>
+      <main id="contenido" tabIndex={-1} className="py-8 sm:py-12" style={{ backgroundColor: '#E6D690' }}>
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             {/* Breadcrumb */}

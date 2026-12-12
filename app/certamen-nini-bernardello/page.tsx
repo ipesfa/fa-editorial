@@ -16,7 +16,7 @@ export default function CertamenNiniBernardelloPage() {
   return (
     <div className="min-h-screen bg-white">
       <SiteHeader />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="relative py-12 sm:py-16 lg:py-20">
           <div className="absolute inset-0 bg-gradient-to-b from-[#E6D690]/20 to-transparent" />
           <div className="container mx-auto px-4 sm:px-6 relative">
@@ -56,7 +56,8 @@ export default function CertamenNiniBernardelloPage() {
                 <div className="hidden lg:block absolute -top-8 -right-24">
                   <Image
                     src="/1er-certamen.jpg"
-                    alt="Afiche del certamen"
+                    alt=""
+                    aria-hidden="true"
                     width={220}
                     height={275}
                     className="rounded-xl shadow-2xl ring-1 ring-black/10 -rotate-6 opacity-90"
