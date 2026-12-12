@@ -1,7 +1,15 @@
+import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ArrowLeft, Users, BookOpen, Award, Globe, Eye, Share2, Monitor } from "lucide-react"
+
+export const metadata = pageMetadata({
+  title: "Quiénes somos",
+  description:
+    "FA Editorial se propone visibilizar y jerarquizar la producción cultural del Instituto Florentino Ameghino, promoviendo la democratización del conocimiento a través de publicaciones digitales gratuitas.",
+  path: "/quienes-somos",
+})
 
 export default function QuienesSomosPage() {
   return (

@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Inter, Poppins } from "next/font/google"
 import "./globals.css"
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,9 +18,12 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: "FA Editorial - IPES FA",
-  description: "Explora las publicaciones editoriales y contenido especializado de la institución",
-  generator: "v0.app",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "FA Editorial - IPES FA",
+    template: "%s | FA Editorial",
+  },
+  description: SITE_DESCRIPTION,
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -32,18 +36,20 @@ export const metadata: Metadata = {
     icon: "/logoA.png",
     apple: "/logoA.png",
   },
+  // Valores por defecto (los usa la home). Cada página define los suyos con pageMetadata() de lib/site.ts.
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://fa-editorial.vercel.app",
+    url: "/",
     title: "FA Editorial - IPES FA",
-    description: "Explora las publicaciones editoriales y contenido especializado de la institución",
-    siteName: "FA Editorial",
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "FA Editorial - IPES FA",
-    description: "Explora las publicaciones editoriales y contenido especializado de la institución",
+    description: SITE_DESCRIPTION,
   },
 }
 

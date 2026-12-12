@@ -5,12 +5,92 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { SiteFooter } from "@/components/site-footer"
 import { ArrowLeft, Download, Share2, BookOpen, Calendar, Users } from "lucide-react"
-import { libros } from "@/data/libros"
+import type { Metadata } from "next"
+import { libros, type Libro } from "@/data/libros"
+import { SITE_NAME, SITE_URL, resumir } from "@/lib/site"
 
 interface BookPageProps {
   params: Promise<{
     id: string
   }>
+}
+
+// Todas las fichas se generan en el build; un id inexistente (o un libro oculto) da 404.
+export function generateStaticParams() {
+  return libros.map((libro) => ({ id: libro.id }))
+}
+export const dynamicParams = false
+
+/** "Alfredo Léal (coordinador)" -> { nombre: "Alfredo Léal", esCoordinador: true } */
+function parsearAutor(autor: string) {
+  const rol = autor.match(/\(([^)]*)\)/)?.[1]?.toLowerCase() ?? ""
+  return { nombre: autor.replace(/\s*\(.*?\)\s*/g, "").trim(), esCoordinador: rol.startsWith("coordinador") }
+}
+
+export async function generateMetadata({ params }: BookPageProps): Promise<Metadata> {
+  const { id } = await params
+  const libro = libros.find((l) => l.id === id)
+  if (!libro) return {}
+
+  const path = `/libro/${libro.id}`
+  const autores = libro.autores.map((a) => parsearAutor(a).nombre)
+  const description = resumir(libro.resumen)
+  const imagen = { url: libro.portada, alt: `Portada de ${libro.titulo}` }
+
+  return {
+    title: libro.titulo,
+    description,
+    authors: autores.map((name) => ({ name })),
+    keywords: libro.tematicas,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "book",
+      locale: "es_AR",
+      siteName: SITE_NAME,
+      url: path,
+      title: libro.titulo,
+      description,
+      images: [imagen],
+      isbn: libro.isbn,
+      releaseDate: String(libro.anio),
+      tags: libro.tematicas,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: libro.titulo,
+      description,
+      images: [imagen],
+    },
+  }
+}
+
+/** Datos estructurados schema.org/Book para buscadores. */
+function libroJsonLd(libro: Libro) {
+  const personas = libro.autores.map(parsearAutor)
+  const aPersona = (p: { nombre: string }) => ({ "@type": "Person", name: p.nombre })
+  const autores = personas.filter((p) => !p.esCoordinador).map(aPersona)
+  const editores = personas.filter((p) => p.esCoordinador).map(aPersona)
+  const url = `${SITE_URL}/libro/${libro.id}`
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": url,
+    url,
+    name: libro.titulo,
+    description: resumir(libro.resumen, 300),
+    image: `${SITE_URL}${libro.portada}`,
+    inLanguage: "es",
+    datePublished: String(libro.anio),
+    ...(autores.length > 0 && { author: autores }),
+    ...(editores.length > 0 && { editor: editores }),
+    ...(libro.isbn && { isbn: libro.isbn }),
+    ...(libro.paginas && { numberOfPages: libro.paginas }),
+    ...(libro.tematicas.length > 0 && { keywords: libro.tematicas.join(", ") }),
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    bookFormat: "https://schema.org/EBook",
+    isAccessibleForFree: libro.openAccess ?? false,
+  }
 }
 
 export default async function BookPage({ params }: BookPageProps) {
@@ -31,6 +111,11 @@ export default async function BookPage({ params }: BookPageProps) {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#E6D690' }}>
+      <script
+        type="application/ld+json"
+        // "<" escapado para que el texto del resumen no pueda cerrar la etiqueta <script>
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(libroJsonLd(libro)).replace(/</g, "\\u003c") }}
+      />
       {/* Header específico para página del libro */}
       <header className="sticky top-0 z-50 w-full border-b border-[#D4C078] backdrop-blur-sm" style={{ backgroundColor: '#E6D690' }}>
         <div className="container mx-auto px-4 sm:px-6">
@@ -80,7 +165,7 @@ export default async function BookPage({ params }: BookPageProps) {
             {/* Breadcrumb */}
             <div className="mb-6 sm:mb-8">
               <Link
-                href="/"
+                href="/catalogo"
                 className="inline-flex items-center text-black hover:text-white transition-colors duration-200 text-sm sm:text-base"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />

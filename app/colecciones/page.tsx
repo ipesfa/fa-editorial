@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -32,6 +33,12 @@ const totalAutores = new Set(
     libro.autores.map((autor) => autor.replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase())
   )
 ).size
+
+export const metadata = pageMetadata({
+  title: "Colecciones",
+  description: `Las ${colecciones.length} colecciones de FA Editorial: ${colecciones.map((c) => c.nombre).join(", ")}.`,
+  path: "/colecciones",
+})
 
 export default function ColeccionesPage() {
   return (

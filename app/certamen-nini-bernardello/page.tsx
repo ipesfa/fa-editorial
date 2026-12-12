@@ -1,8 +1,16 @@
+import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import Image from "next/image"
 import { BookOpenText } from "@phosphor-icons/react/dist/ssr"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+
+export const metadata = pageMetadata({
+  title: "1er Certamen Provincial de Literatura Niní Bernardello",
+  description:
+    "Bases, condiciones y cronograma del 1er Certamen Provincial de Literatura Niní Bernardello para escritorxs residentes en Tierra del Fuego. Poesía y narrativa breve.",
+  path: "/certamen-nini-bernardello",
+})
 
 export default function CertamenNiniBernardelloPage() {
   return (

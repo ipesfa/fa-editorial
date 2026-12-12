@@ -12,7 +12,7 @@ export function BookCard({ libro }: BookCardProps) {
     <Link href={`/libro/${libro.id}`} className="group block">
       <div className="space-y-4">
         {/* Portada con hover effect */}
-        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+        <div className="relative aspect-[707/1000] overflow-hidden rounded-lg bg-muted">
           <Image
             src={libro.portada || "/placeholder.svg"}
             alt={`Portada de ${libro.titulo}`}

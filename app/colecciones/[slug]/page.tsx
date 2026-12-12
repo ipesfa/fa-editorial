@@ -18,11 +18,30 @@ import {
 } from "@phosphor-icons/react/dist/ssr"
 import { colecciones } from "@/data/colecciones"
 import { libros } from "@/data/libros"
+import { pageMetadata, resumir } from "@/lib/site"
 
 interface CollectionPageProps {
   params: Promise<{
     slug: string
   }>
+}
+
+// Todas las colecciones se generan en el build; un slug inexistente da 404.
+export function generateStaticParams() {
+  return colecciones.map((coleccion) => ({ slug: coleccion.slug }))
+}
+export const dynamicParams = false
+
+export async function generateMetadata({ params }: CollectionPageProps) {
+  const { slug } = await params
+  const coleccion = colecciones.find((c) => c.slug === slug)
+  if (!coleccion) return {}
+
+  return pageMetadata({
+    title: `Colección ${coleccion.nombre}`,
+    description: resumir(coleccion.descripcion),
+    path: `/colecciones/${coleccion.slug}`,
+  })
 }
 
 const iconMap = {

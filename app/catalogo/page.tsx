@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, Filter, BookOpen, Download, Eye } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function CatalogoPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -184,17 +185,13 @@ export default function CatalogoPage() {
                 {filteredBooks.map((libro) => (
                   <Card key={libro.id} className="group hover:shadow-xl transition-all duration-300 border-[#E6D690]/20">
                     <CardHeader className="pb-4">
-                      <div className="relative aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-white">
-                        <img
-                          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${libro.portada}`}
-                          alt={libro.titulo}
-                          className="w-full h-full object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
-                          onError={(e) => {
-                            const img = e.currentTarget
-                            if (img.dataset.fallbackApplied === "1") return
-                            img.dataset.fallbackApplied = "1"
-                            img.src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/placeholder.jpg`
-                          }}
+                      <div className="relative aspect-[707/1000] mb-4 overflow-hidden rounded-lg bg-white">
+                        <Image
+                          src={libro.portada || '/placeholder.jpg'}
+                          alt={`Portada de ${libro.titulo}`}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
                         />
                         {libro.openAccess && (
                           <Badge className="absolute top-2 right-2 bg-green-500 text-white text-xs">

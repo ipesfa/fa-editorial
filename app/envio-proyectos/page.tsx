@@ -1,7 +1,15 @@
+import { pageMetadata } from "@/lib/site"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ArrowLeft, Mail, FileText, Download, Send } from "lucide-react"
+
+export const metadata = pageMetadata({
+  title: "Cómo publicar",
+  description:
+    "Presentá tu original a FA Editorial: descargá el formulario de presentación de propuestas y envialo por correo. Evaluamos cada proyecto y te contactamos con los pasos a seguir.",
+  path: "/envio-proyectos",
+})
 
 export default function EnvioProyectosPage() {
   return (
