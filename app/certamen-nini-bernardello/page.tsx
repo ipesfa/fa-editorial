@@ -28,10 +28,11 @@ export default function CertamenNiniBernardelloPage() {
                   <div className="relative w-full max-w-md sm:max-w-lg">
                     <div className="absolute -inset-3 sm:-inset-4 rounded-2xl bg-[#E6D690]/30 blur-xl" />
                     <Image
-                      src="/1er_Certamen.png"
+                      src="/1er-certamen.jpg"
                       alt="1er Certamen Provincial de Literatura Niní Bernardello"
-                      width={1200}
-                      height={800}
+                      width={1080}
+                      height={1350}
+                      sizes="(min-width: 640px) 512px, 448px"
                       className="relative rounded-2xl shadow-xl ring-1 ring-[#E6D690]/60 rotate-1 sm:rotate-2"
                       priority
                     />
@@ -46,10 +47,10 @@ export default function CertamenNiniBernardelloPage() {
                 {/* Versión flotante decorativa en desktop */}
                 <div className="hidden lg:block absolute -top-8 -right-24">
                   <Image
-                    src="/1er_Certamen.png"
+                    src="/1er-certamen.jpg"
                     alt="Afiche del certamen"
                     width={220}
-                    height={220}
+                    height={275}
                     className="rounded-xl shadow-2xl ring-1 ring-black/10 -rotate-6 opacity-90"
                   />
                 </div>

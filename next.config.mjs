@@ -2,7 +2,7 @@
 const nextConfig = {
   // Optimizaciones de rendimiento
   experimental: {
-    optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
+    optimizePackageImports: ['lucide-react'],
   },
   // Optimización de imágenes
   images: {
