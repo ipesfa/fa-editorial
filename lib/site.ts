@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
-/** URL pública del sitio. Se puede sobrescribir con NEXT_PUBLIC_SITE_URL (ej. si se usa un dominio propio). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fa-editorial.vercel.app").replace(/\/$/, "")
+/** URL pública del sitio (subdominio del IPES). Se puede sobrescribir con NEXT_PUBLIC_SITE_URL. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://faeditorial.ipesfa-ushuaia.edu.ar").replace(/\/$/, "")
 export const SITE_NAME = "FA Editorial"
 export const SITE_DESCRIPTION =
   "FA Editorial visibiliza y jerarquiza la producción cultural del Instituto Florentino Ameghino (Ushuaia, Tierra del Fuego), con publicaciones digitales gratuitas y de acceso abierto."
