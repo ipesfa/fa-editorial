@@ -418,25 +418,20 @@ html {
 
 /* ===== Dorado en pantallas táctiles =====
    En la computadora las franjas de colecciones se pintan de dorado al pasar
-   el mouse. En el celular no hay mouse: la franja que cruza el centro de la
-   pantalla se pinta de dorado mientras se scrollea. Los navegadores que no
-   soportan animaciones ligadas al scroll simplemente no la pintan. */
-@keyframes franja-centro {
-  0%,
-  100% {
-    background-color: transparent;
+   el mouse. En el celular no hay mouse: la franja que se queda en el centro
+   de la pantalla se pinta de dorado con un fundido suave (la marca
+   components/franja-centro.tsx). Al deslizar rápido no se pinta ninguna, para
+   que no parpadee. */
+@media (hover: none) {
+  .franja-centro {
+    transition: background-color 450ms ease;
   }
-  12%,
-  88% {
+  .franja-centro[data-activa] {
     background-color: #e6d690;
   }
 }
-@media (hover: none) {
-  @supports (animation-timeline: view()) {
-    .franja-centro {
-      /* animation-timeline va después del shorthand, que la reinicia */
-      animation: franja-centro linear;
-      animation-timeline: view(block 46% 46%);
-    }
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .franja-centro {
+    transition: none;
   }
 }

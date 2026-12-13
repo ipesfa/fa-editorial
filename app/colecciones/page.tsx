@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { colecciones } from "@/data/colecciones"
 import { libros } from "@/data/libros"
+import { FranjaCentro } from "@/components/franja-centro"
 
 // Autores únicos del catálogo publicado, sin el rol entre paréntesis (ej. "(coordinador)")
 const totalAutores = new Set(
@@ -43,7 +44,8 @@ export default function ColeccionesPage() {
 
         {/* Una franja por colección: nombre a la izquierda, descripción a la derecha.
             Toda la franja es clickeable y se pinta de dorado al pasar el mouse
-            (en el celular, al cruzar el centro de la pantalla). */}
+            (en el celular, al quedarse en el centro de la pantalla). */}
+        <FranjaCentro />
         <ul className="border-t border-black/15">
           {colecciones.map((coleccion) => (
             <li

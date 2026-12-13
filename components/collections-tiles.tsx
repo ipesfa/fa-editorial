@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { colecciones } from "@/data/colecciones"
+import { FranjaCentro } from "@/components/franja-centro"
 
 // Primera oración de la descripción, sin la fórmula "El objetivo es…".
 function bajada(descripcion: string) {
@@ -11,8 +12,8 @@ function bajada(descripcion: string) {
 // Las colecciones como franjas apiladas de borde a borde. En pantallas con
 // mouse, al pasar por una franja (o enfocarla con teclado) se pinta de dorado
 // y se abre mostrando una frase de la colección. En el celular se ven solo los
-// nombres, y la franja que pasa por el centro de la pantalla se pinta de dorado
-// (.franja-centro en globals.css); al tocar se entra a la colección.
+// nombres, y la franja que se queda en el centro de la pantalla se pinta de
+// dorado (<FranjaCentro />); al tocar se entra a la colección.
 export function CollectionsTiles() {
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20 xl:py-32">
@@ -24,6 +25,7 @@ export function CollectionsTiles() {
         </div>
       </div>
 
+      <FranjaCentro />
       <ul className="border-t border-black/15">
         {colecciones.map((coleccion) => (
           <li key={coleccion.id} className="franja-centro border-b border-black/15">
