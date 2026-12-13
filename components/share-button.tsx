@@ -1,8 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ShareNetwork, Check } from "@phosphor-icons/react"
-import { Button } from "@/components/ui/button"
 
 interface ShareButtonProps {
   url: string
@@ -46,14 +44,9 @@ export function ShareButton({ url, title, text, className }: ShareButtonProps) {
 
   return (
     <>
-      <Button type="button" variant="outline" size="lg" onClick={compartir} className={className}>
-        {estado === "copiado" ? (
-          <Check className="w-4 h-4 mr-2" aria-hidden="true" />
-        ) : (
-          <ShareNetwork className="w-4 h-4 mr-2" aria-hidden="true" />
-        )}
+      <button type="button" onClick={compartir} className={className}>
         {estado === "copiado" ? "Link copiado" : estado === "error" ? "No se pudo copiar" : "Compartir"}
-      </Button>
+      </button>
       {/* Anuncia el resultado a lectores de pantalla */}
       <span className="sr-only" aria-live="polite">
         {estado === "copiado" ? "Link copiado al portapapeles" : estado === "error" ? "No se pudo copiar el link" : ""}

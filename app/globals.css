@@ -1,77 +1,5 @@
 @import "tailwindcss";
 
-/* Configurando paleta de colores específica para FA Editorial */
-:root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #E6D690;
-  --primary-foreground: #000000;
-  --secondary: #f8fafc;
-  --secondary-foreground: #111111;
-  --muted: #f8fafc;
-  --muted-foreground: #4b5563;
-  --accent: #E6D690;
-  --accent-foreground: #000000;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --ring: #E6D690;
-  --chart-1: #E6D690;
-  --chart-2: #D4C078;
-  --chart-3: #000000;
-  --chart-4: #E6D690;
-  --chart-5: #D4C078;
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #E6D690;
-  --primary-foreground: #000000;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: #E6D690;
-  --accent-foreground: #000000;
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: #E6D690;
-  --chart-1: #E6D690;
-  --chart-2: #D4C078;
-  --chart-3: #ffffff;
-  --chart-4: #E6D690;
-  --chart-5: #D4C078;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #E6D690;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: #E6D690;
-}
-
 /* Configuración base */
 * {
   font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
@@ -86,87 +14,6 @@ body {
   text-rendering: optimizeLegibility;
   font-size: 16px; /* Previene zoom automático en iOS */
   line-height: 1.6;
-}
-
-/* Agregando clases personalizadas para FA Editorial */
-.hero-gradient {
-  background: linear-gradient(to right, #e9d98f, #dce6b0);
-}
-
-.hover-zoom {
-  transition: transform 200ms ease-in-out;
-}
-
-.hover-zoom:hover {
-  transform: scale(1.03);
-}
-
-.underline-animated {
-  position: relative;
-  text-decoration: none;
-}
-
-.underline-animated::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 1px;
-  bottom: -2px;
-  left: 0;
-  background-color: currentColor;
-  transition: width 200ms ease-in-out;
-}
-
-.underline-animated:hover::after {
-  width: 100%;
-}
-
-/* Animaciones para el texto rotativo */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
-}
-
-/* Estilos para la página de catálogo */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-clamp: 2;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-clamp: 3;
-}
-
-/* Animaciones suaves para las tarjetas */
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-/* Efecto de gradiente para el fondo */
-.gradient-bg {
-  background: linear-gradient(135deg, rgba(230, 214, 144, 0.1) 0%, rgba(255, 255, 255, 1) 100%);
 }
 
 /* ===== OPTIMIZACIONES MÓVILES MEJORADAS ===== */
@@ -193,8 +40,7 @@ body {
   }
   
   /* Navegación táctil mejorada */
-  nav a,
-  .nav-link {
+  nav a {
     padding: 1rem;
     margin: 0.5rem 0;
     border-radius: 0.5rem;
@@ -209,11 +55,6 @@ body {
     border-radius: 0.5rem;
   }
   
-  /* Cards para móviles pequeños */
-  .card {
-    margin-bottom: 1rem;
-    border-radius: 0.75rem;
-  }
   
   /* Tipografía móvil pequeña */
   h1 {
@@ -259,8 +100,7 @@ body {
   }
   
   /* Navegación táctil */
-  nav a,
-  .nav-link {
+  nav a {
     padding: 0.875rem 1rem;
     margin: 0.25rem 0;
     border-radius: 0.5rem;
@@ -275,11 +115,6 @@ body {
     border-radius: 0.5rem;
   }
   
-  /* Cards */
-  .card {
-    margin-bottom: 1rem;
-    border-radius: 0.75rem;
-  }
   
   /* Tipografía */
   h1 {
@@ -399,14 +234,6 @@ html {
   scroll-padding-top: 80px; /* Para navegación con header fijo */
 }
 
-/* Optimizar para pantallas de alta densidad */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  img {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-  }
-}
-
 /* Mejorar accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -439,11 +266,6 @@ html {
     padding-top: 2rem;
     padding-bottom: 2rem;
   }
-  
-  /* Ajustar hero section */
-  .hero-section {
-    min-height: 70vh;
-  }
 }
 
 /* Optimizaciones para dispositivos con notch */
@@ -459,31 +281,130 @@ html {
   }
 }
 
-/* Mejorar rendimiento de animaciones */
-@media (prefers-reduced-motion: no-preference) {
-  .animate-in {
-    animation-duration: 0.3s;
-    animation-timing-function: ease-out;
-  }
-  
-  .hover-zoom {
-    transition: transform 0.2s ease-in-out;
-  }
-}
-
-/* Optimizaciones para lectores de pantalla */
-@media (prefers-reduced-motion: reduce) {
-  .animate-in,
-  .hover-zoom {
-    animation: none;
-    transition: none;
-  }
-}
-
 /* Destino del link "Saltar al contenido": deja espacio para el header fijo y no muestra borde de foco */
 #contenido {
   scroll-margin-top: 4.5rem;
 }
 #contenido:focus {
   outline: none;
+}
+
+/* ===== Hero de la portada: entrada animada (solo CSS) =====
+   1) Las tres piezas del logo se encastran  2) EDITORIAL se tipea letra por letra con barrita
+   3) Aparece la bajada. Total: ~3,5 s (la barrita desaparece al final) */
+@keyframes fa-pieza-entrada {
+  from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); }
+  to   { opacity: 1; transform: none; }
+}
+.fa-logo-animado .fa-pieza {
+  animation: fa-pieza-entrada 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Desplazamientos en unidades del logo (el ancho total es 376) */
+.fa-logo-animado .fa-pieza-f  { --dx: -28px; animation-delay: 0s; }
+.fa-logo-animado .fa-pieza-a1 { --dy: 28px;  animation-delay: 0.15s; }
+.fa-logo-animado .fa-pieza-a2 { --dx: 28px;  animation-delay: 0.3s; }
+
+/* Tipeo clásico: cada letra aparece de golpe cada 150 ms (ocupa su lugar desde el inicio, así nada se mueve).
+   La barrita acompaña a la última letra escrita, titila al final y desaparece.
+   Importante: el estado final NO depende del último cuadro de la animación (Chrome redondea las demoras
+   y con animaciones a saltos el final puede quedar mal). Por eso:
+   - las letras son visibles por defecto; la animación solo las oculta mientras esperan su turno;
+   - las barritas son invisibles por defecto; la animación solo las muestra en su momento. */
+@keyframes hero-oculto {
+  from, to { opacity: 0; }
+}
+@keyframes hero-visible {
+  from, to { opacity: 1; }
+}
+.hero-letra {
+  position: relative;
+  display: inline-block;
+  /* backwards: oculta durante la espera; al terminar vuelve a su opacidad normal (visible) */
+  animation: hero-oculto 1ms linear backwards;
+  animation-delay: calc(0.6s + var(--i, 0) * 150ms);
+}
+.hero-letra::after,
+.hero-letra:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0.08em;
+  bottom: 0.08em;
+  width: 0.07em;
+  background: currentColor;
+  opacity: 0;
+}
+/* Barrita: visible solo durante los 150 ms en que esa letra es la última escrita */
+.hero-letra::after {
+  right: -0.02em;
+  animation: hero-visible 150ms linear;
+  animation-delay: calc(0.6s + var(--i, 0) * 150ms);
+}
+/* Antes de empezar a escribir, la barrita titila al principio de la palabra */
+@keyframes hero-cursor-titila {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.hero-letra:first-child::before {
+  left: -0.1em;
+  animation: hero-cursor-titila 0.6s linear;
+}
+/* Al terminar: titila tres veces (0,6 s cada vez) y desaparece */
+.hero-letra:last-child::after {
+  animation: hero-cursor-titila 0.6s linear 3;
+  animation-delay: calc(0.6s + var(--i, 0) * 150ms);
+}
+
+@keyframes hero-bajada-entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-bajada {
+  animation: hero-bajada-entrada 0.8s ease-out both;
+  animation-delay: 2.05s;
+}
+
+/* Quien tiene activado "reducir movimiento" ve todo directamente, sin animación */
+@media (prefers-reduced-motion: reduce) {
+  .fa-logo-animado .fa-pieza,
+  .hero-letra,
+  .hero-letra::before,
+  .hero-letra::after,
+  .hero-bajada {
+    animation: none;
+  }
+}
+
+/* ===== Tapas teñidas (sección Autores de la portada) =====
+   Todas las tapas se ven en blanco y negro bajo un velo dorado; al pasar el
+   mouse o enfocarlas con teclado recuperan su color original. */
+.tapa-tenida {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 400ms ease;
+}
+.tapa-tinte {
+  transition: opacity 400ms ease;
+}
+.group:hover .tapa-tenida,
+.group:focus-visible .tapa-tenida {
+  filter: none;
+}
+.group:hover .tapa-tinte,
+.group:focus-visible .tapa-tinte {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tapa-tenida,
+  .tapa-tinte {
+    transition: none;
+  }
+}
+
+/* ===== Texto justificado =====
+   Justificado con guiones solo en palabras largas (12+ letras, dejando al
+   menos 5 a cada lado del corte) para evitar huecos sin llenar de guiones. */
+.texto-justificado {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  text-wrap: pretty;
 }

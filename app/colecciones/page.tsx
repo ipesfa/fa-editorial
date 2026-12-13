@@ -4,28 +4,6 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { colecciones } from "@/data/colecciones"
 import { libros } from "@/data/libros"
-import {
-  ArrowLeft,
-  GraduationCap,
-  BookOpen,
-  Globe,
-  BookOpenText,
-  Users,
-  Translate,
-  Leaf,
-  Lightbulb
-} from "@phosphor-icons/react/dist/ssr"
-
-const iconMap = {
-  "practicas-y-saberes": GraduationCap,
-  "materiales-educativos": BookOpen,
-  "historias": Globe,
-  "literarias": BookOpenText,
-  "culturas": Users,
-  "lenguajes": Translate,
-  "territorios-y-biodiversidad": Leaf,
-  "educacion-en-debate": Lightbulb,
-}
 
 // Autores únicos del catálogo publicado, sin el rol entre paréntesis (ej. "(coordinador)")
 const totalAutores = new Set(
@@ -40,126 +18,93 @@ export const metadata = pageMetadata({
   path: "/colecciones",
 })
 
+const cifras = [
+  { valor: `${colecciones.length}`, rotulo: "colecciones" },
+  { valor: `${libros.length}+`, rotulo: "publicaciones" },
+  { valor: `${totalAutores}+`, rotulo: "autores" },
+]
+
 export default function ColeccionesPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <SiteHeader />
-      <main id="contenido" tabIndex={-1} className="py-8">
-        <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto">
-            {/* Breadcrumb */}
-            <div className="mb-8">
-              <Link
-                href="/"
-                className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors duration-200"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" weight="light" />
-                Volver al inicio
-              </Link>
-            </div>
-
-            {/* Header */}
-            <div className="text-center mb-16">
-              <h1 className="font-serif text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                Nuestras Colecciones
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-justify">
-                Explora nuestras colecciones especializadas que abarcan diferentes áreas del conocimiento y la investigación académica.
-              </p>
-              <div className="w-24 h-px bg-border mx-auto mt-8"></div>
-            </div>
-
-            {/* Grid de colecciones */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-16">
-              {colecciones.map((coleccion) => {
-                const IconComponent = iconMap[coleccion.slug as keyof typeof iconMap] || BookOpen
-                
-                return (
-                  <Link
-                    key={coleccion.id}
-                    href={`/colecciones/${coleccion.slug}`}
-                    className="group block"
-                  >
-                    <div className="bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-[#E6D690] hover:bg-white rounded-2xl p-6 h-[420px] flex flex-col transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                      {/* Header con icono y título */}
-                      <div className="text-center mb-4">
-                        <div className="mb-4 flex justify-center">
-                          <div className="w-16 h-16 rounded-full bg-[#E6D690] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                            <IconComponent className="w-8 h-8 text-black" weight="duotone" />
-                          </div>
-                        </div>
-                        <h3 className="font-sans text-lg font-semibold tracking-wide leading-tight text-black mb-3">
-                          {coleccion.nombre}
-                        </h3>
-                      </div>
-                      
-                      {/* Descripción con scroll si es necesario */}
-                      <div className="flex-1 overflow-hidden">
-                        <p className="text-sm text-gray-600 leading-relaxed overflow-y-auto pr-2 text-justify">
-                          {coleccion.descripcion}
-                        </p>
-                      </div>
-                      
-                      {/* Footer con botón */}
-                      <div className="mt-6 pt-4 border-t border-gray-100 flex-shrink-0">
-                        <div className="flex items-center justify-center text-[#D4C078] font-medium text-sm group-hover:translate-x-1 transition-transform duration-200">
-                          Ver colección
-                          <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                )
-              })}
-            </div>
-
-            {/* Sección de información adicional */}
-            <div className="bg-gradient-to-r from-gray-50 to-white rounded-3xl p-8 lg:p-12 mb-16">
-              <div className="max-w-4xl mx-auto text-center">
-                <h2 className="font-serif text-3xl lg:text-4xl font-bold text-foreground mb-6">
-                  ¿Interesado en publicar?
-                </h2>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed text-justify">
-                  Si tenés un proyecto de investigación o publicación que se alinee con alguna de nuestras colecciones, 
-                  te invitamos a conocer nuestro proceso de envío de proyectos.
-                </p>
-                <Link
-                  href="/envio-proyectos"
-                  className="inline-flex items-center justify-center gap-2 bg-black text-white px-8 py-4 text-base font-semibold hover:bg-[#D4C078] hover:text-black transition-all duration-300 tracking-wide rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-                >
-                  Enviar proyecto
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-
-            {/* Estadísticas */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-              <div className="text-center">
-                <div className="text-4xl lg:text-5xl font-bold text-[#D4C078] mb-2">
-                  {colecciones.length}
-                </div>
-                <div className="text-lg text-muted-foreground">Colecciones Especializadas</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl lg:text-5xl font-bold text-[#D4C078] mb-2">
-                  {libros.length}+
-                </div>
-                <div className="text-lg text-muted-foreground">Publicaciones</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl lg:text-5xl font-bold text-[#D4C078] mb-2">
-                  {totalAutores}+
-                </div>
-                <div className="text-lg text-muted-foreground">Autores</div>
-              </div>
-            </div>
+      <main id="contenido" tabIndex={-1}>
+        {/* Apertura */}
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="max-w-7xl mx-auto pt-12 sm:pt-16 lg:pt-24 pb-12 sm:pb-16 lg:pb-24">
+            <h1 className="text-4xl! sm:text-5xl! md:text-6xl! lg:text-7xl! font-light tracking-tight text-black mb-8 sm:mb-12">
+              Colecciones
+            </h1>
+            <p className="text-xl sm:text-2xl lg:text-3xl font-light leading-snug text-gray-800 texto-justificado">
+              Explorá nuestras colecciones especializadas que abarcan diferentes áreas del conocimiento y la investigación académica.
+            </p>
           </div>
         </div>
+
+        {/* Una franja por colección: nombre a la izquierda, descripción a la derecha.
+            Toda la franja es clickeable y se pinta de dorado al pasar el mouse. */}
+        <ul className="border-t border-black/15">
+          {colecciones.map((coleccion) => (
+            <li
+              key={coleccion.id}
+              className="group relative border-b border-black/15 transition-colors duration-300 hover:bg-[#E6D690] has-[a:focus-visible]:bg-[#E6D690] motion-reduce:transition-none"
+            >
+              <div className="container mx-auto px-4 sm:px-6">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 py-10 sm:py-12 lg:py-16">
+                  <h2 className="lg:col-span-5 text-3xl! sm:text-4xl! lg:text-5xl! font-light leading-tight tracking-tight text-black">
+                    <Link
+                      href={`/colecciones/${coleccion.slug}`}
+                      className="p-0! focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
+                    >
+                      {coleccion.nombre}
+                    </Link>
+                  </h2>
+                  <p className="lg:col-span-7 text-base sm:text-lg leading-relaxed text-gray-700 group-hover:text-black/80 texto-justificado">
+                    {coleccion.descripcion}
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* Cifras reales del catálogo */}
+        <div className="container mx-auto px-4 sm:px-6">
+          <dl className="max-w-7xl mx-auto grid grid-cols-3 gap-4 text-center py-12 sm:py-16 lg:py-24">
+            {cifras.map((cifra) => (
+              <div key={cifra.rotulo}>
+                <dt className="sr-only">{cifra.rotulo}</dt>
+                <dd>
+                  <span className="block text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-black">{cifra.valor}</span>
+                  <span className="block mt-1 text-sm sm:text-lg text-gray-600" aria-hidden>
+                    {cifra.rotulo}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Invitación a publicar: fondo blanco, el dorado queda para las franjas al pasar el mouse */}
+        <section className="border-t border-black/15">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="max-w-7xl mx-auto py-14 sm:py-20 lg:py-28">
+              <h2 className="text-3xl! sm:text-4xl! md:text-5xl! lg:text-6xl! font-light leading-[1.15] tracking-tight text-black mb-6 sm:mb-8">
+                ¿Interesado en publicar?
+              </h2>
+              <p className="text-lg sm:text-xl leading-relaxed text-gray-700 texto-justificado mb-8 sm:mb-10">
+                Si tenés un proyecto de investigación o publicación que se alinee con alguna de nuestras colecciones,
+                te invitamos a conocer nuestro proceso de envío de proyectos.
+              </p>
+              <Link
+                href="/envio-proyectos"
+                className="inline-block bg-black text-white px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+              >
+                Enviar proyecto
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>

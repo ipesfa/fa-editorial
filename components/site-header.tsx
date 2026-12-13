@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import { FaLogo } from "@/components/fa-logo"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { List, X, MagnifyingGlass } from "@phosphor-icons/react"
@@ -19,7 +19,7 @@ const menuItems = [
 const estilos = {
   oscuro: {
     header: "bg-black border-gray-800",
-    logo: "/fa-blanco2.png",
+    logo: "text-white",
     marca: "text-[#E6D690]",
     link: "text-gray-300 hover:text-[#E6D690]",
     linkActivo: "text-[#E6D690]",
@@ -30,7 +30,7 @@ const estilos = {
   },
   claro: {
     header: "bg-[#E6D690] border-[#D4C078]",
-    logo: "/fa-editorial-logo.png",
+    logo: "text-black",
     marca: "text-black",
     link: "text-black/80 hover:text-white",
     linkActivo: "text-black underline underline-offset-8 decoration-black/40",
@@ -72,14 +72,8 @@ export function SiteHeader({ variante = "oscuro" }: SiteHeaderProps) {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex h-14 sm:h-16 items-center justify-between">
           {/* Logo y marca */}
-          <Link href="/" className="flex items-center space-x-2 sm:space-x-3">
-            <Image
-              src={e.logo}
-              alt="FA Editorial Logo"
-              width={32}
-              height={32}
-              className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 object-contain"
-            />
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3" aria-label="FA Editorial, ir al inicio">
+            <FaLogo soloA titulo="" className={`h-5 sm:h-6 md:h-7 w-auto ${e.logo}`} />
             <span className={`font-light text-base sm:text-lg md:text-xl tracking-wide ${e.marca}`}>EDITORIAL</span>
           </Link>
 

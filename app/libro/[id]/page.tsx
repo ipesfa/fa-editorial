@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ShareButton } from "@/components/share-button"
-import { ArrowLeft, DownloadSimple, BookOpen, CalendarBlank, Users } from "@phosphor-icons/react/dist/ssr"
+import { Seccion } from "@/components/seccion"
 import type { Metadata } from "next"
 import { libros, type Libro } from "@/data/libros"
-import { SITE_NAME, SITE_URL, resumir } from "@/lib/site"
+import { colecciones } from "@/data/colecciones"
+import { SITE_NAME, SITE_URL, resumir, tamanoArchivo } from "@/lib/site"
 
 interface BookPageProps {
   params: Promise<{
@@ -103,9 +102,28 @@ export default async function BookPage({ params }: BookPageProps) {
     notFound()
   }
 
+  const autores = libro.autores.map((autor) => {
+    const m = autor.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
+    return m ? { nombre: m[1], rol: m[2] } : { nombre: autor, rol: null }
+  })
+  const parrafos = libro.resumen.split(/\n+/).map((p) => p.trim()).filter(Boolean)
+  const slugColeccion = colecciones.find((c) => c.nombre === libro.coleccion)?.slug
+  const descargas = libro.openAccess ? (libro.formatos ?? []) : []
+
+  const fichaTecnica = [
+    { rotulo: "Autores", valor: libro.autores.join(", ") },
+    libro.coleccion && { rotulo: "Colección", valor: libro.coleccion },
+    { rotulo: "Año", valor: String(libro.anio) },
+    { rotulo: "Idioma", valor: "Español" },
+    libro.paginas && { rotulo: "Páginas", valor: String(libro.paginas) },
+    libro.isbn && { rotulo: "ISBN", valor: libro.isbn },
+    libro.doi && { rotulo: "DOI", valor: libro.doi },
+    libro.tematicas.length > 0 && { rotulo: "Temáticas", valor: libro.tematicas.join(", ") },
+    libro.openAccess && { rotulo: "Acceso", valor: "Abierto y gratuito" },
+  ].filter(Boolean) as { rotulo: string; valor: string }[]
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#E6D690' }}>
+    <div className="min-h-screen bg-white">
       <script
         type="application/ld+json"
         // "<" escapado para que el texto del resumen no pueda cerrar la etiqueta <script>
@@ -113,160 +131,118 @@ export default async function BookPage({ params }: BookPageProps) {
       />
       <SiteHeader variante="claro" />
 
-      <main id="contenido" tabIndex={-1} className="py-8 sm:py-12" style={{ backgroundColor: '#E6D690' }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            {/* Breadcrumb */}
-            <div className="mb-6 sm:mb-8">
+      <main id="contenido" tabIndex={-1}>
+        {/* Apertura sobre dorado: tapa, título, autores, datos y acciones */}
+        <div className="bg-[#E6D690]">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="max-w-7xl mx-auto pt-8 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-24">
               <Link
                 href="/catalogo"
-                className="inline-flex items-center text-black hover:text-white transition-colors duration-200 text-sm sm:text-base"
+                className="p-0! inline-block mb-8 sm:mb-12 text-sm sm:text-base text-black/70 underline decoration-black/30 underline-offset-4 hover:text-black hover:decoration-black"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" weight="light" />
                 Volver al catálogo
               </Link>
-            </div>
 
-            {/* Contenido principal - Diseño centrado como el ejemplo */}
-            <div className="flex flex-col items-center space-y-6 sm:space-y-8">
-              {/* Portada del libro - Sin efectos 3D */}
-              <div className="w-64 sm:w-80 max-w-full">
-                <div className="aspect-[707/1000] w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
-                  <Image
-                    src={libro.portada || "/placeholder.svg"}
-                    alt={`Portada de ${libro.titulo}`}
-                    width={320}
-                    height={453}
-                    className="w-full h-full object-contain bg-white"
-                    priority
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
+                <div className="md:col-span-5 lg:col-span-4">
+                  <div className="relative aspect-[707/1000] w-full max-w-sm mx-auto md:max-w-none bg-white outline-1 outline-black/10">
+                    <Image
+                      src={libro.portada || "/placeholder.svg"}
+                      alt={`Tapa de ${libro.titulo}`}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 40vw, 384px"
+                      className="object-cover"
+                      priority
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Título del libro */}
-              <div className="text-center">
-                <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-black leading-tight mb-4 sm:mb-6">
-                  {libro.titulo}
-                </h1>
-              </div>
+                <div className="md:col-span-7 lg:col-span-8">
+                  <h1 className="text-3xl! sm:text-4xl! lg:text-5xl! xl:text-6xl! font-light leading-[1.1] tracking-tight text-black mb-6 sm:mb-8">
+                    {libro.titulo}
+                  </h1>
 
-              {/* Autores */}
-              <div className="max-w-2xl mx-auto text-center px-4">
-                <p className="flex items-center justify-center gap-2 text-sm sm:text-base text-black/80">
-                  <Users className="w-4 h-4 shrink-0 text-black/60" weight="light" />
-                  <span>{libro.autores.join(", ")}</span>
-                </p>
-              </div>
+                  <p className="text-lg sm:text-xl leading-relaxed text-black">
+                    {autores.map((autor, i) => (
+                      <span key={autor.nombre}>
+                        {i > 0 && ", "}
+                        <span className="whitespace-nowrap">{autor.nombre}</span>
+                        {autor.rol && <span className="text-black/60"> ({autor.rol})</span>}
+                      </span>
+                    ))}
+                  </p>
 
-              {/* Metadatos livianos */}
-              <div className="flex flex-wrap justify-center gap-2 mb-6 sm:mb-8">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/20 px-3 py-1 text-xs sm:text-sm text-black/70">
-                  <CalendarBlank className="w-3 h-3 sm:w-3.5 sm:h-3.5" weight="light" />
-                  {libro.anio}
-                </span>
-
-                {libro.coleccion && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-black/20 px-3 py-1 text-xs sm:text-sm text-black/70">
-                    <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5" weight="light" />
-                    {libro.coleccion}
-                  </span>
-                )}
-
-                {libro.openAccess && (
-                  <span className="inline-flex items-center rounded-full bg-black/90 px-3 py-1 text-xs sm:text-sm font-medium text-[#E6D690]">
-                    Acceso Abierto
-                  </span>
-                )}
-              </div>
-
-              {/* Resumen completo */}
-              <div className="max-w-4xl mx-auto w-full">
-                <div className="bg-white border border-gray-200 rounded-xl p-6 sm:p-8 shadow-sm">
-                  <h2 className="font-serif text-xl sm:text-2xl font-semibold text-black mb-4 sm:mb-6">Descripción</h2>
-                  
-                  {/* Metadatos en badges */}
-                  <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
-                    <Badge variant="secondary" className="bg-gray-100 text-gray-700 text-xs sm:text-sm">
-                      {libro.anio}
-                    </Badge>
-                    <Badge variant="secondary" className="bg-gray-100 text-gray-700 text-xs sm:text-sm">
-                      Español
-                    </Badge>
-                    {libro.paginas && (
-                      <Badge variant="secondary" className="bg-gray-100 text-gray-700 text-xs sm:text-sm">
-                        {libro.paginas} páginas
-                      </Badge>
-                    )}
+                  <div className="mt-5 sm:mt-6 flex flex-wrap gap-x-6 gap-y-1 text-base sm:text-lg text-black/70">
+                    {libro.coleccion &&
+                      (slugColeccion ? (
+                        <Link
+                          href={`/colecciones/${slugColeccion}`}
+                          className="p-0! underline decoration-black/30 underline-offset-4 hover:text-black hover:decoration-black"
+                        >
+                          {libro.coleccion}
+                        </Link>
+                      ) : (
+                        <span>{libro.coleccion}</span>
+                      ))}
+                    <span>{libro.anio}</span>
+                    {libro.paginas && <span>{libro.paginas} páginas</span>}
+                    {libro.openAccess && <span>Acceso abierto</span>}
                   </div>
 
-                  {/* Texto del resumen completo */}
-                  <div className="mb-6 sm:mb-8">
-                    <p className="text-black leading-relaxed text-base sm:text-lg text-justify">
-                      {libro.resumen}
-                    </p>
-                  </div>
-
-                  {/* Botones de acción */}
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-gray-200">
-                    {libro.openAccess && libro.formatos && (
-                      <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
-                        {libro.formatos.map((formato) => (
-                          <Button
-                            key={formato.tipo}
-                            size="lg"
-                            className="border border-black transition-all duration-300 text-sm sm:text-base bg-black hover:bg-white hover:text-black text-[#E6D690]"
-                            asChild
-                          >
-                            <Link href={formato.url}>
-                              <DownloadSimple className="w-4 h-4 mr-2" aria-hidden="true" />
-                              Descargar {formato.tipo}
-                              {formato.size && (
-                                <span className="ml-2 text-xs opacity-75">({formato.size})</span>
-                              )}
-                            </Link>
-                          </Button>
-                        ))}
-                      </div>
-                    )}
-
+                  <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    {descargas.map((formato) => (
+                      <a
+                        key={formato.tipo}
+                        href={formato.url}
+                        className="inline-block text-center bg-black text-white px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                      >
+                        Descargar {formato.tipo}
+                        {formato.size && <span className="text-white/60"> ({tamanoArchivo(formato.size)})</span>}
+                      </a>
+                    ))}
                     <ShareButton
                       url={`${SITE_URL}/libro/${libro.id}`}
                       title={libro.titulo}
                       text={`${libro.titulo} — ${SITE_NAME}`}
-                      className="border-black text-black hover:bg-black hover:text-[#E6D690] transition-all duration-300 text-sm sm:text-base"
+                      className="p-0! px-8! py-4! text-center border border-black text-black text-base sm:text-lg transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                     />
-                  </div>
-                </div>
-              </div>
-
-              {/* Información adicional */}
-              <div className="max-w-4xl mx-auto w-full">
-                <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6">
-                  <h3 className="font-medium text-black mb-3 sm:mb-4 text-sm sm:text-base">Información Técnica</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600">
-                    {libro.isbn && (
-                      <div>
-                        <span className="font-medium">ISBN:</span> {libro.isbn}
-                      </div>
-                    )}
-                    {libro.doi && (
-                      <div>
-                        <span className="font-medium">DOI:</span> {libro.doi}
-                      </div>
-                    )}
-                    {libro.paginas && (
-                      <div>
-                        <span className="font-medium">Páginas:</span> {libro.paginas}
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* El primer párrafo funciona como entrada (más grande y fino); el resto,
+            en tamaño normal con más aire entre renglones y párrafos. */}
+        <Seccion titulo="Descripción">
+          <div className="space-y-6 sm:space-y-7">
+            {parrafos.map((parrafo, i) =>
+              i === 0 ? (
+                <p key={i} className="text-lg sm:text-xl lg:text-2xl font-light leading-normal text-black">
+                  {parrafo}
+                </p>
+              ) : (
+                <p key={i} className="leading-[1.85] text-gray-600">
+                  {parrafo}
+                </p>
+              ),
+            )}
+          </div>
+        </Seccion>
+
+        <Seccion titulo="Ficha técnica">
+          <dl className="divide-y divide-black/10 border-y border-black/10 text-left [hyphens:manual]">
+            {fichaTecnica.map((dato) => (
+              <div key={dato.rotulo} className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-8 py-3 sm:py-4">
+                <dt className="text-black">{dato.rotulo}</dt>
+                <dd>{dato.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </Seccion>
       </main>
       <SiteFooter />
     </div>
-  );
+  )
 }

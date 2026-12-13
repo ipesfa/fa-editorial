@@ -42,3 +42,8 @@ export function resumir(texto: string, maxLength = 160): string {
   const recorte = primerParrafo.slice(0, maxLength)
   return recorte.slice(0, recorte.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "") + "…"
 }
+
+/** Tamaño de archivo para mostrar: "4.9MB" → "4,9 MB" */
+export function tamanoArchivo(size?: string): string | undefined {
+  return size?.replace(/(\d)\.(\d)/, "$1,$2").replace(/\s*MB$/i, " MB")
+}

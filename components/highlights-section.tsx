@@ -1,143 +1,113 @@
-"use client"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, CalendarBlank, Globe, Sparkle, DownloadSimple } from "@phosphor-icons/react"
 import { libros } from "@/data/libros"
+import { colecciones } from "@/data/colecciones"
+import { creditos } from "@/components/tapas-libros"
+import { resumir, tamanoArchivo } from "@/lib/site"
 
+// "Última edición" de la portada: el libro más reciente (por año y, ante
+// empate, por id), con tapa, datos, comienzo del resumen y acciones.
 export function HighlightsSection() {
-  // Obtener la última publicación (por año y, ante empate, por id numérico)
-  const latestBook = [...libros].sort((a, b) => {
+  const libro = [...libros].sort((a, b) => {
     if (b.anio !== a.anio) return b.anio - a.anio
-    const aId = Number.parseInt(a.id, 10)
-    const bId = Number.parseInt(b.id, 10)
-    if (Number.isNaN(aId) || Number.isNaN(bId)) return 0
-    return bId - aId
+    return Number.parseInt(b.id, 10) - Number.parseInt(a.id, 10)
   })[0]
 
-  if (!latestBook) return null
+  if (!libro) return null
 
-  const homeResumen =
-    latestBook.resumen.length > 320
-      ? `${latestBook.resumen
-          .slice(0, 320)
-          .replace(/\s+\S*$/, "")
-          .trim()}…`
-      : latestBook.resumen
+  const { principales, restantes } = creditos(libro.autores)
+  const slugColeccion = colecciones.find((c) => c.nombre === libro.coleccion)?.slug
+  const pdf = libro.openAccess ? (libro.formatos?.find((f) => f.tipo === "PDF") ?? libro.formatos?.[0]) : undefined
 
   return (
-    <section className="bg-gradient-to-r from-gray-50 to-white py-12 sm:py-16 lg:py-20 xl:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#E6D690]/10 to-transparent"></div>
-      <div className="absolute top-10 right-10 w-20 h-20 sm:w-32 sm:h-32 bg-[#E6D690]/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-10 left-10 w-16 h-16 sm:w-24 sm:h-24 bg-gray-200/40 rounded-full blur-2xl"></div>
-
-      <div className="container mx-auto px-4 sm:px-6 relative">
+    <section className="bg-white py-12 sm:py-16 lg:py-20 xl:py-32">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8 sm:mb-12 lg:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight">Última edición</h2>
-          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight mb-8 sm:mb-12 lg:mb-16">
+            Última edición
+          </h2>
 
-          {/* Layout optimizado para móvil */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-20 items-center lg:items-start">
-            {/* Columna izquierda: Portada mejorada */}
-            <div className="lg:col-span-2 order-2 lg:order-1">
-              <div className="relative max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] mx-auto -mt-4 sm:-mt-6 lg:mt-14">
-                <div className="relative group cursor-pointer">
-                  <div className="aspect-[707/1000] relative bg-white border border-gray-200/50 rounded-lg shadow-lg z-30 transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2 sm:group-hover:-translate-y-4 group-hover:rotate-1 sm:group-hover:rotate-3 overflow-hidden">
-                    <Image
-                      src={latestBook.portada}
-                      alt={`Portada de ${latestBook.titulo}`}
-                      width={420}
-                      height={560}
-                      className="w-full h-full object-contain bg-white"
-                      priority
-                    />
-                    {/* Efecto de brillo */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  </div>
-
-                  {/* Capas de sombra mejoradas para móvil */}
-                  <div className="absolute top-1 left-1 sm:top-2 sm:left-2 w-full aspect-[707/1000] bg-gray-100/80 border border-gray-100 rounded-lg z-20 transition-all duration-500 group-hover:top-2 group-hover:left-2 sm:group-hover:top-4 sm:group-hover:left-4 group-hover:rotate-1"></div>
-                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4 w-full aspect-[707/1000] bg-gray-200/60 border border-gray-200 rounded-lg z-10 transition-all duration-500 group-hover:top-4 group-hover:left-4 sm:group-hover:top-8 sm:group-hover:left-8 group-hover:-rotate-1"></div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Tapa con hojas apiladas detrás; al pasar el mouse se levanta y se inclina */}
+            <Link
+              href={`/libro/${libro.id}`}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="p-0! block md:col-span-5 lg:col-span-4"
+            >
+              <div className="group relative w-full max-w-sm mx-auto md:max-w-none mb-4 sm:mb-8 mr-4 sm:mr-8">
+                <div className="relative z-30 aspect-[707/1000] overflow-hidden rounded-lg border border-gray-200/50 bg-white shadow-lg transition-all duration-500 group-hover:-translate-y-2 group-hover:rotate-1 group-hover:shadow-2xl sm:group-hover:-translate-y-4 sm:group-hover:rotate-3 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:rotate-0">
+                  <Image
+                    src={libro.portada}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 40vw, 384px"
+                    className="object-cover"
+                    priority
+                  />
+                  {/* Brillo al pasar el mouse */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
+                {/* Hojas apiladas */}
+                <div className="absolute top-1 left-1 z-20 aspect-[707/1000] w-full rounded-lg border border-gray-100 bg-gray-100/80 transition-all duration-500 group-hover:top-2 group-hover:left-2 group-hover:rotate-1 sm:top-2 sm:left-2 sm:group-hover:top-4 sm:group-hover:left-4 motion-reduce:transition-none" />
+                <div className="absolute top-2 left-2 z-10 aspect-[707/1000] w-full rounded-lg border border-gray-200 bg-gray-200/60 transition-all duration-500 group-hover:top-4 group-hover:left-4 group-hover:-rotate-1 sm:top-4 sm:left-4 sm:group-hover:top-8 sm:group-hover:left-8 motion-reduce:transition-none" />
               </div>
-            </div>
+            </Link>
 
-            {/* Columna derecha: Información mejorada */}
-            <div className="lg:col-span-3 space-y-6 sm:space-y-8 order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2">
-                <span className="bg-[#E6D690] text-black px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium tracking-wide rounded-full">
-                  NUEVA PUBLICACIÓN
-                </span>
-                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#E6D690] rounded-full animate-pulse"></div>
-              </div>
-
-              <div className="space-y-4 sm:space-y-6">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-gray-900 leading-tight tracking-tight">
-                  {latestBook.titulo}
-                </h1>
-                <p className="text-gray-600 text-base sm:text-lg md:text-xl leading-relaxed font-light max-w-2xl text-justify">
-                  {homeResumen}
-                </p>
-              </div>
-
-              <div className="pt-2">
-                <p className="text-gray-900 font-medium text-lg sm:text-xl">{latestBook.autores.join(", ")}</p>
-              </div>
-
-              {/* Grid de información optimizado para móvil */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 pt-6 sm:pt-8 border-t border-gray-200/50">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                    <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
-                  </div>
-                  <div>
-                    <span className="text-gray-500 text-xs sm:text-sm font-medium">Idioma</span>
-                    <p className="text-gray-900 font-semibold text-sm sm:text-base">Español</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                    <CalendarBlank className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
-                  </div>
-                  <div>
-                    <span className="text-gray-500 text-xs sm:text-sm font-medium">Año</span>
-                    <p className="text-gray-900 font-semibold text-sm sm:text-base">{latestBook.anio}</p>
-                  </div>
-                </div>
-                {latestBook.coleccion && (
-                  <div className="flex items-center gap-3 sm:col-span-2 lg:col-span-1">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#E6D690]/20 rounded-full flex items-center justify-center">
-                      <Sparkle className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4C078]" weight="duotone" />
-                    </div>
-                    <div>
-                      <span className="text-gray-500 text-xs sm:text-sm font-medium">Colección</span>
-                      <p className="text-gray-900 font-semibold text-sm sm:text-base">{latestBook.coleccion}</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Botones optimizados para móvil */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-6 sm:pt-8">
+            {/* Datos */}
+            <div className="md:col-span-7 lg:col-span-8">
+              <h3 className="text-3xl! sm:text-4xl! lg:text-5xl! font-light leading-[1.1] tracking-tight text-black">
                 <Link
-                  href={`/libro/${latestBook.id}`}
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium disabled:pointer-events-none disabled:opacity-50 border shadow-xs h-11 sm:h-12 has-[&>svg]:px-4 border-black text-black hover:bg-[#E6D690] hover:border-[#E6D690] hover:text-black transition-all duration-300 px-6 sm:px-8 py-3 text-sm sm:text-base bg-transparent rounded-none tracking-wide hover:shadow-lg hover:-translate-y-0.5"
+                  href={`/libro/${libro.id}`}
+                  className="p-0! underline decoration-transparent decoration-2 underline-offset-[6px] hover:decoration-[#D4C078] focus-visible:decoration-[#D4C078] focus-visible:outline-none"
                 >
-                  Ver detalles
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  {libro.titulo}
                 </Link>
-                
-                {latestBook.openAccess && latestBook.formatos && (
-                  <Link
-                    href={latestBook.formatos[0].url}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium disabled:pointer-events-none disabled:opacity-50 border shadow-xs h-11 sm:h-12 has-[&>svg]:px-4 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 px-6 sm:px-8 py-3 text-sm sm:text-base bg-white rounded-none tracking-wide hover:shadow-lg hover:-translate-y-0.5"
+              </h3>
+
+              <p className="mt-5 sm:mt-6 text-lg sm:text-xl text-black">{principales}</p>
+              {restantes > 0 && (
+                <p className="text-base text-gray-500">
+                  y {restantes} {restantes === 1 ? "autor" : "autores"} más
+                </p>
+              )}
+
+              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-base sm:text-lg text-gray-600">
+                {libro.coleccion &&
+                  (slugColeccion ? (
+                    <Link
+                      href={`/colecciones/${slugColeccion}`}
+                      className="p-0! underline decoration-gray-300 underline-offset-4 hover:text-black hover:decoration-[#D4C078]"
+                    >
+                      {libro.coleccion}
+                    </Link>
+                  ) : (
+                    <span>{libro.coleccion}</span>
+                  ))}
+                <span>{libro.anio}</span>
+                {libro.paginas && <span>{libro.paginas} páginas</span>}
+              </div>
+
+              <p className="mt-6 sm:mt-8 text-base sm:text-lg leading-relaxed text-gray-700 texto-justificado">
+                {resumir(libro.resumen, 420)}
+              </p>
+
+              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <Link
+                  href={`/libro/${libro.id}`}
+                  className="inline-block text-center bg-black text-white px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                >
+                  Ver ficha<span className="sr-only"> de {libro.titulo}</span>
+                </Link>
+                {pdf && (
+                  <a
+                    href={pdf.url}
+                    className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                   >
-                    <DownloadSimple className="w-4 h-4" />
-                    Descargar PDF
-                    {latestBook.formatos[0].size && (
-                      <span className="text-xs opacity-75">({latestBook.formatos[0].size})</span>
-                    )}
-                  </Link>
+                    Descargar {pdf.tipo}
+                    <span className="sr-only"> de {libro.titulo}</span>
+                    {pdf.size && <span className="text-black/60"> ({tamanoArchivo(pdf.size)})</span>}
+                  </a>
                 )}
               </div>
             </div>
