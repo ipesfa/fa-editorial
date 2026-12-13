@@ -17,6 +17,9 @@ const ordenados = [...libros].sort((a, b) => {
   return Number.parseInt(b.id, 10) - Number.parseInt(a.id, 10);
 });
 
+// Para buscar sin importar tildes ni mayúsculas: "Léal" → "leal"
+const normalizar = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 // Solo se ofrecen como filtro las colecciones que tienen libros, y los años con publicaciones
 const coleccionesConLibros = colecciones.filter((c) => libros.some((l) => l.coleccion === c.nombre));
 const anios = [...new Set(libros.map((l) => l.anio))].sort((a, b) => b - a);
@@ -50,12 +53,12 @@ export default function CatalogoPage() {
   }, []);
 
   const resultados = useMemo(() => {
-    const termino = busqueda.toLowerCase();
+    const termino = normalizar(busqueda.trim());
     return ordenados.filter((libro) => {
       const coincideBusqueda =
-        libro.titulo.toLowerCase().includes(termino) ||
-        libro.autores.some((autor) => autor.toLowerCase().includes(termino)) ||
-        libro.tematicas.some((tematica) => tematica.toLowerCase().includes(termino));
+        normalizar(libro.titulo).includes(termino) ||
+        libro.autores.some((autor) => normalizar(autor).includes(termino)) ||
+        libro.tematicas.some((tematica) => normalizar(tematica).includes(termino));
       const coincideColeccion = coleccion === "all" || libro.coleccion === coleccion;
       const coincideAnio = anio === "all" || libro.anio.toString() === anio;
       return coincideBusqueda && coincideColeccion && coincideAnio;

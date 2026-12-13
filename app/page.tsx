@@ -14,7 +14,7 @@ export default function FAEditorialHomePage() {
       <SiteHeader />
       <main id="contenido" tabIndex={-1}>
         {/* Hero: animación de entrada solo con CSS (ver "Hero de la portada" en globals.css) */}
-        <section className="relative bg-white py-8 sm:py-12 lg:py-16 min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center">
+        <section className="relative bg-white py-8 sm:py-12 lg:py-16 min-h-[78vh] sm:min-h-[84vh] flex items-center justify-center">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="flex flex-col items-center justify-center text-center space-y-6 sm:space-y-8 lg:space-y-10">
               {/* Logo y EDITORIAL al lado */}

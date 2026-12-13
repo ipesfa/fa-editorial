@@ -20,7 +20,7 @@ export function HighlightsSection() {
   const pdf = libro.openAccess ? (libro.formatos?.find((f) => f.tipo === "PDF") ?? libro.formatos?.[0]) : undefined
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20 xl:py-32">
+    <section className="bg-white pt-8 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 xl:pb-32">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight mb-8 sm:mb-12 lg:mb-16">

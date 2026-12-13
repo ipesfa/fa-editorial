@@ -49,18 +49,10 @@ export default function EnvioProyectosPage() {
         </div>
         </div>
 
-        <Seccion
-          titulo="Formulario de presentación de propuestas"
-          bajada={
-            <>
-              <p>FA Ediciones</p>
-              <p>Colección: Prácticas y Saberes</p>
-            </>
-          }
-        >
+        <Seccion titulo="Formulario de presentación de propuestas">
           <p className="texto-justificado">
             Para la instancia de presentación, se requiere completar todos los ítems que se detallan a continuación.
-            El presente formulario junto con el CV de lxs Docentes Responsables del proyecto deberá ser enviado a la Jefatura de Investigación.
+            Junto con el formulario, deberá enviarse el CV de lxs Docentes Responsables del proyecto.
           </p>
           <p className="texto-justificado">Descargá el formulario completo, completalo y envialo por email a {correoCortable}.</p>
           <div className="flex flex-col sm:flex-row gap-4 pt-3">

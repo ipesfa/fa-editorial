@@ -40,7 +40,7 @@ export default function CertamenNiniBernardelloPage() {
                 1er Certamen Provincial de Literatura Niní Bernardello
               </h1>
               <p className="text-xl sm:text-2xl lg:text-3xl font-light leading-snug text-black/80">
-                Bases, condiciones y cronograma de participación
+                El certamen finalizó. Estas fueron sus bases, condiciones y cronograma de participación.
               </p>
             </div>
             <div className="lg:col-span-5">
