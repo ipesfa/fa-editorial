@@ -11,7 +11,8 @@ function bajada(descripcion: string) {
 // Las colecciones como franjas apiladas de borde a borde. En pantallas con
 // mouse, al pasar por una franja (o enfocarla con teclado) se pinta de dorado
 // y se abre mostrando una frase de la colección. En el celular se ven solo los
-// nombres; al tocar se entra a la colección.
+// nombres, y la franja que pasa por el centro de la pantalla se pinta de dorado
+// (.franja-centro en globals.css); al tocar se entra a la colección.
 export function CollectionsTiles() {
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20 xl:py-32">
@@ -25,7 +26,7 @@ export function CollectionsTiles() {
 
       <ul className="border-t border-black/15">
         {colecciones.map((coleccion) => (
-          <li key={coleccion.id} className="border-b border-black/15">
+          <li key={coleccion.id} className="franja-centro border-b border-black/15">
             <Link
               href={`/colecciones/${coleccion.slug}`}
               className="group block p-0! transition-colors duration-300 hover:bg-[#E6D690] focus-visible:bg-[#E6D690] focus-visible:outline-none motion-reduce:transition-none"
@@ -53,7 +54,7 @@ export function CollectionsTiles() {
         <div className="max-w-7xl mx-auto mt-8 sm:mt-12">
           <Link
             href="/colecciones"
-            className="p-0! text-base sm:text-lg text-gray-700 underline decoration-gray-300 underline-offset-4 hover:text-black hover:decoration-[#D4C078]"
+            className="inline-block p-0! py-2! text-base sm:text-lg text-gray-700 underline decoration-gray-300 underline-offset-4 hover:text-black hover:decoration-[#D4C078]"
           >
             Conocer las colecciones
           </Link>

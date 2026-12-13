@@ -42,12 +42,13 @@ export default function ColeccionesPage() {
         </div>
 
         {/* Una franja por colección: nombre a la izquierda, descripción a la derecha.
-            Toda la franja es clickeable y se pinta de dorado al pasar el mouse. */}
+            Toda la franja es clickeable y se pinta de dorado al pasar el mouse
+            (en el celular, al cruzar el centro de la pantalla). */}
         <ul className="border-t border-black/15">
           {colecciones.map((coleccion) => (
             <li
               key={coleccion.id}
-              className="group relative border-b border-black/15 transition-colors duration-300 hover:bg-[#E6D690] has-[a:focus-visible]:bg-[#E6D690] motion-reduce:transition-none"
+              className="franja-centro group relative border-b border-black/15 transition-colors duration-300 hover:bg-[#E6D690] has-[a:focus-visible]:bg-[#E6D690] motion-reduce:transition-none"
             >
               <div className="container mx-auto px-4 sm:px-6">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 py-10 sm:py-12 lg:py-16">

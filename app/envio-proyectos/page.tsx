@@ -66,7 +66,7 @@ export default function EnvioProyectosPage() {
             </a>
             <a
               href={`mailto:${CORREO}`}
-              className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+              className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-[#E6D690] active:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
               Enviar propuesta
             </a>

@@ -31,7 +31,7 @@ function Opcion({ activa, onClick, children }: { activa: boolean; onClick: () =>
       type="button"
       aria-pressed={activa}
       onClick={onClick}
-      className={`p-0! min-h-0! text-base sm:text-lg underline-offset-[6px] decoration-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black ${
+      className={`p-0! py-2! sm:py-1! min-h-0! text-base sm:text-lg underline-offset-[6px] decoration-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black ${
         activa ? "text-black underline decoration-[#D4C078]" : "text-gray-500 hover:text-black"
       }`}
     >
@@ -115,8 +115,8 @@ export default function CatalogoPage() {
             <div className="flex flex-col sm:flex-row gap-6 sm:gap-12">
               {coleccionesConLibros.length > 1 && (
                 <div role="group" aria-label="Filtrar por colección">
-                  <p className="text-sm text-gray-500 mb-2">Colección</p>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <p className="text-sm text-gray-500">Colección</p>
+                  <div className="flex flex-wrap gap-x-6 gap-y-0">
                     <Opcion activa={coleccion === "all"} onClick={() => setColeccion("all")}>
                       Todas
                     </Opcion>
@@ -130,8 +130,8 @@ export default function CatalogoPage() {
               )}
               {anios.length > 1 && (
                 <div role="group" aria-label="Filtrar por año">
-                  <p className="text-sm text-gray-500 mb-2">Año</p>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <p className="text-sm text-gray-500">Año</p>
+                  <div className="flex flex-wrap gap-x-6 gap-y-0">
                     <Opcion activa={anio === "all"} onClick={() => setAnio("all")}>
                       Todos
                     </Opcion>
@@ -249,7 +249,7 @@ export default function CatalogoPage() {
                           {pdf && (
                             <a
                               href={pdf.url}
-                              className="inline-block text-center border border-black text-black px-6! py-3! text-base transition-colors hover:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                              className="inline-block text-center border border-black text-black px-6! py-3! text-base transition-colors hover:bg-[#E6D690] active:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                             >
                               Descargar {pdf.tipo}
                               <span className="sr-only"> de {libro.titulo}</span>

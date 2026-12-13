@@ -401,10 +401,42 @@ html {
 
 /* ===== Texto justificado =====
    Justificado con guiones solo en palabras largas (12+ letras, dejando al
-   menos 5 a cada lado del corte) para evitar huecos sin llenar de guiones. */
+   menos 5 a cada lado del corte) para evitar huecos sin llenar de guiones.
+   En el celular la columna es tan angosta que justificar abre huecos grandes
+   entre palabras, así que ahí el texto va alineado a la izquierda. */
 .texto-justificado {
-  text-align: justify;
+  text-align: left;
   hyphens: auto;
   hyphenate-limit-chars: 12 5 5;
   text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .texto-justificado {
+    text-align: justify;
+  }
+}
+
+/* ===== Dorado en pantallas táctiles =====
+   En la computadora las franjas de colecciones se pintan de dorado al pasar
+   el mouse. En el celular no hay mouse: la franja que cruza el centro de la
+   pantalla se pinta de dorado mientras se scrollea. Los navegadores que no
+   soportan animaciones ligadas al scroll simplemente no la pintan. */
+@keyframes franja-centro {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  12%,
+  88% {
+    background-color: #e6d690;
+  }
+}
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .franja-centro {
+      /* animation-timeline va después del shorthand, que la reinicia */
+      animation: franja-centro linear;
+      animation-timeline: view(block 46% 46%);
+    }
+  }
 }

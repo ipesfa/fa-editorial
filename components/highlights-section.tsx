@@ -102,7 +102,7 @@ export function HighlightsSection() {
                 {pdf && (
                   <a
                     href={pdf.url}
-                    className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                    className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-[#E6D690] active:bg-[#E6D690] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                   >
                     Descargar {pdf.tipo}
                     <span className="sr-only"> de {libro.titulo}</span>
