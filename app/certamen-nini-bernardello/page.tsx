@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
-import { pageMetadata } from "@/lib/site"
+import { pageMetadata, tamanoArchivo } from "@/lib/site"
 import Image from "next/image"
+import Link from "next/link"
+import { libros } from "@/data/libros"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Seccion, Lista } from "@/components/seccion"
@@ -13,6 +15,11 @@ export const metadata = pageMetadata({
 })
 
 const CORREO = "certamenliterario@ipesfa-ushuaia.edu.ar"
+
+// La antología del certamen en el catálogo (si se oculta con publicado: false,
+// la página vuelve a mostrar el aviso de "Próximamente").
+const antologia = libros.find((libro) => libro.id === "5")
+const pdfAntologia = antologia?.formatos?.find((f) => f.tipo === "PDF")
 
 const fechas = [
   { cuando: "1° al 30 de abril de 2026", que: "Recepción de originales" },
@@ -57,17 +64,48 @@ export default function CertamenNiniBernardelloPage() {
           </div>
         </div>
 
-        {/* Novedad: la antología, separada de la apertura por una línea fina */}
+        {/* La antología, separada de la apertura por una línea fina */}
         <section className="border-t border-black/20">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="max-w-7xl mx-auto py-12 sm:py-16 lg:py-20">
-              <p className="text-base sm:text-lg text-black/70 mb-4">Próximamente</p>
-              <h2 className="text-3xl! sm:text-4xl! lg:text-5xl! font-light leading-[1.15] tracking-tight text-black mb-5 sm:mb-6">
-                Edición de la antología con los trabajos ganadores
-              </h2>
-              <p className="text-lg sm:text-xl leading-relaxed text-black/80 texto-justificado">
-                Próximamente se publicará la antología con los trabajos ganadores del certamen, para que esté disponible para toda la comunidad.
-              </p>
+              {antologia ? (
+                <>
+                  <p className="text-base sm:text-lg text-black/70 mb-4">Ya está disponible</p>
+                  <h2 className="text-3xl! sm:text-4xl! lg:text-5xl! font-light leading-[1.15] tracking-tight text-black mb-5 sm:mb-6">
+                    Antología con los trabajos ganadores
+                  </h2>
+                  <p className="text-lg sm:text-xl leading-relaxed text-black/80 texto-justificado">
+                    Los poemas y cuentos premiados y distinguidos con menciones por el jurado, reunidos en una edición digital y gratuita de FA Editorial.
+                  </p>
+                  <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    <Link
+                      href={`/libro/${antologia.id}`}
+                      className="inline-block text-center bg-black text-white px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                    >
+                      Ver ficha<span className="sr-only"> de la antología</span>
+                    </Link>
+                    {pdfAntologia && (
+                      <a
+                        href={pdfAntologia.url}
+                        className="inline-block text-center border border-black text-black px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black hover:text-white active:bg-black active:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                      >
+                        Descargar PDF<span className="sr-only"> de la antología</span>
+                        {pdfAntologia.size && <span className="opacity-60"> ({tamanoArchivo(pdfAntologia.size)})</span>}
+                      </a>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="text-base sm:text-lg text-black/70 mb-4">Próximamente</p>
+                  <h2 className="text-3xl! sm:text-4xl! lg:text-5xl! font-light leading-[1.15] tracking-tight text-black mb-5 sm:mb-6">
+                    Edición de la antología con los trabajos ganadores
+                  </h2>
+                  <p className="text-lg sm:text-xl leading-relaxed text-black/80 texto-justificado">
+                    Próximamente se publicará la antología con los trabajos ganadores del certamen, para que esté disponible para toda la comunidad.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </section>

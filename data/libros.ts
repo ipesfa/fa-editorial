@@ -112,6 +112,38 @@ const todosLosLibros: Libro[] = [
     ],
     openAccess: true,
   },
+  {
+    id: "5",
+    titulo: "1er Certamen Provincial de Literatura Niní Bernardello. Antología",
+    autores: [
+      "Miguel Fanchovich (compilador)",
+      "Cintia Reales (compiladora)",
+      "Gregorio Abraham Jurado",
+      "Evangelina Di Giacinti",
+      "María Laura Ise",
+      "Emanuel Aguilera",
+      "Victoria del Valle Eiriz",
+      "Sandra Soledad Silva",
+      "Fernando Rodríguez",
+      "Paula Marrafini",
+      "Julieta Moreno",
+      "Nora Guastini",
+      "Luisina Onganía",
+      "Ana Soldo",
+    ],
+    anio: 2026,
+    portada: "/covers/libro-antologia-certamen-nini-bernardello.jpg",
+    resumen:
+      "El 1er Certamen Provincial de Literatura Niní Bernardello recupera el espíritu de “Puentes de Palabras”, anterior concurso que se realizara entre los años 2009 y el 2012. La misión de fomentar la escritura literaria y la lectura en la formación docente continúa siendo el emblema.\n\nEn esta ocasión, se abrió la convocatoria a toda la provincia. De los trabajos recibidos, esta antología reúne los poemas y cuentos que fueron premiados o distinguidos por el jurado con menciones.\n\nEl sello editorial del IPES FA se complace en publicar a autoras y autores noveles que comienzan a ser parte de la literatura fueguina, herederas y herederos en uso de la palabra de la artista y poeta que homenajeamos:\n\n“En medio del viento y de la nada / crear día a día pareciera / ser idéntico a este oficio extremo / de cuidar más allá de sí mismo / la vida de la llama” (Niní Bernardello, «Oficio»).",
+    tematicas: ["Literatura", "Antología", "Poesía", "Cuento", "Tierra del Fuego"],
+    coleccion: "Literarias",
+    isbn: "978-631-91361-4-2",
+    paginas: 75,
+    formatos: [
+      { tipo: "PDF", url: "/downloads/Antologia-Certamen-Nini-Bernardello.pdf", size: "7.3MB" },
+    ],
+    openAccess: true,
+  },
 ]
 
 export const libros: Libro[] = todosLosLibros.filter((libro) => libro.publicado !== false)

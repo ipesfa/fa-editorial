@@ -1,18 +1,20 @@
 import { libros } from "@/data/libros"
-import { TapasLibros } from "@/components/tapas-libros"
+import { TapaLibro, ordenarPorNovedad } from "@/components/tapas-libros"
+import { CarruselTapas } from "@/components/carrusel-tapas"
 
-// Sección "Autores" de la portada: todas las tapas del catálogo con su autor.
+// Sección "Autores" de la portada: todas las tapas del catálogo con su autor,
+// en una fila que se desliza hacia el costado. En el celular se ven dos tapas
+// y se asoma la siguiente; en la computadora, cuatro y un poco de la quinta.
 export function AuthorsGrid() {
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20 xl:py-32">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-black tracking-tight mb-8 sm:mb-12 lg:mb-16">
-            Autores
-          </h2>
-        </div>
-      </div>
-      <TapasLibros libros={libros} />
+      <CarruselTapas titulo="Autores">
+        {ordenarPorNovedad(libros).map((libro) => (
+          <li key={libro.id} className="shrink-0 snap-start w-[42%] sm:w-[30%] md:w-[23%]">
+            <TapaLibro libro={libro} sizes="(min-width: 768px) 23vw, (min-width: 640px) 30vw, 42vw" />
+          </li>
+        ))}
+      </CarruselTapas>
     </section>
   )
 }
