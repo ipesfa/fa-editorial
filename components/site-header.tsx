@@ -12,7 +12,7 @@ const menuItems = [
   { name: "Catálogo", href: "/catalogo" },
   { name: "Colecciones", href: "/colecciones" },
   { name: "Envío de proyectos", href: "/envio-proyectos" },
-  { name: "Certamen", href: "/certamen-nini-bernardello" },
+  { name: "Certamen", href: "/certamen-julio-mochi-leite" },
 ]
 
 // "oscuro": header negro del sitio. "claro": header dorado de la ficha del libro.
@@ -54,6 +54,8 @@ export function SiteHeader({ variante = "oscuro" }: SiteHeaderProps) {
   const esActivo = (href: string) => {
     if (href === "/") return pathname === "/"
     if (href === "/catalogo" && pathname.startsWith("/libro/")) return true
+    // "Certamen" apunta a la edición vigente, pero queda marcado también en las anteriores
+    if (href.startsWith("/certamen-") && pathname.startsWith("/certamen-")) return true
     return pathname.startsWith(href)
   }
 

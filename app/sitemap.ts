@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site"
 
 // Se genera solo a partir de los datos: al agregar o ocultar un libro, el sitemap se actualiza en el próximo deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paginas = ["", "/catalogo", "/colecciones", "/quienes-somos", "/envio-proyectos", "/certamen-nini-bernardello"]
+  const paginas = ["", "/catalogo", "/colecciones", "/quienes-somos", "/envio-proyectos", "/certamen-julio-mochi-leite", "/certamen-nini-bernardello"]
 
   return [
     ...paginas.map((path) => ({
