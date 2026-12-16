@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/site"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Seccion, Lista } from "@/components/seccion"
+import { VideoEnBucle } from "@/components/video-en-bucle"
 
 export const metadata = pageMetadata({
   title: "II Certamen Provincial de Literatura Julio ‘Mochi’ Leite",
@@ -57,16 +58,30 @@ export default function CertamenJulioMochiLeitePage() {
         {/* Apertura sobre franja dorada de borde a borde */}
         <div className="bg-[#E6D690]">
           <div className="container mx-auto px-4 sm:px-6">
-            <div className="max-w-7xl mx-auto pt-12 sm:pt-16 lg:pt-24 pb-12 sm:pb-16 lg:pb-24">
-              <h1 className="text-4xl! sm:text-5xl! md:text-6xl! lg:text-7xl! font-light leading-[1.05] tracking-tight text-black mb-8 sm:mb-12">
-                II Certamen Provincial de Literatura Julio ‘Mochi’ Leite
-              </h1>
-              <p className="text-xl sm:text-2xl lg:text-3xl font-light leading-snug text-black/85 texto-justificado">
-                FA Editorial, el sello del IPES “Florentino Ameghino”, convoca a escritoras y escritores residentes en Tierra del Fuego. La recepción de obras es del 1 al 30 de abril de 2027.
-              </p>
-              <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-black/80 texto-justificado">
-                Las obras ganadoras se publicarán en formato digital, de acceso libre y gratuito.
-              </p>
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-12 sm:pt-16 lg:pt-24 pb-12 sm:pb-16 lg:pb-24">
+              <div className="lg:col-span-6">
+                <h1 className="text-4xl! sm:text-5xl! md:text-6xl! font-light leading-[1.05] tracking-tight text-black mb-8 sm:mb-10">
+                  II Certamen Provincial de Literatura Julio ‘Mochi’ Leite
+                </h1>
+                <p className="text-xl sm:text-2xl font-light leading-snug text-black/85 texto-justificado">
+                  FA Editorial, el sello del IPES “Florentino Ameghino”, convoca a escritoras y escritores residentes en Tierra del Fuego. La recepción de obras es del 1 al 30 de abril de 2027.
+                </p>
+                <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-black/80 texto-justificado">
+                  Las obras ganadoras se publicarán en formato digital, de acceso libre y gratuito.
+                </p>
+              </div>
+              {/* El papel del video es blanco puro: con "multiply" desaparece y la tinta
+                  queda dibujada sobre el dorado; los bordes de arriba y abajo se esfuman */}
+              <div className="lg:col-span-6 lg:order-first">
+                <VideoEnBucle
+                  src="/video/certamen-julio-mochi-leite.mp4"
+                  poster="/video/certamen-julio-mochi-leite.jpg"
+                  ancho={1000}
+                  alto={720}
+                  etiqueta="Retrato animado en tinta de Julio ‘Mochi’ Leite"
+                  className="block w-full h-auto mix-blend-multiply [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_75%,transparent)]"
+                />
+              </div>
             </div>
           </div>
         </div>
