@@ -19,6 +19,11 @@ const correoCortable = (
     certamenliterario@<wbr />ipesfa-ushuaia.edu.ar
   </span>
 )
+// Disposición firmada: bases (Anexo I), Acuerdo de Edición (Anexo II) y
+// formulario de autorización para menores (Anexo III), en un solo PDF.
+const DISPOSICION = "/downloads/Disposicion-537-2026-Certamen-Julio-Mochi-Leite.pdf"
+const claseLinkTexto =
+  "p-0! text-black underline decoration-black/30 underline-offset-[0.2em] transition-colors hover:decoration-black"
 const claseLinkCorreo =
   "p-0! text-black underline decoration-[#E6D690] decoration-[0.15em] underline-offset-[0.2em] transition-colors hover:decoration-[#D4C078]"
 
@@ -69,6 +74,12 @@ export default function CertamenJulioMochiLeitePage() {
                 <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-black/80 texto-justificado">
                   Las obras ganadoras se publicarán en formato digital, de acceso libre y gratuito.
                 </p>
+                <a
+                  href={DISPOSICION}
+                  className="mt-8 sm:mt-10 inline-block text-center bg-black text-white px-8! py-4! text-base sm:text-lg transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                >
+                  Descargar bases y anexos <span className="opacity-60 whitespace-nowrap">(PDF, 373 KB)</span>
+                </a>
               </div>
               {/* El papel del video es blanco puro: con "multiply" desaparece y la tinta
                   queda dibujada sobre el dorado; los bordes de arriba y abajo se esfuman */}
@@ -148,7 +159,13 @@ export default function CertamenJulioMochiLeitePage() {
           <ol className="divide-y divide-black/10 border-y border-black/10 text-left [hyphens:manual]">
             {[
               "Enviar el correo con copia a la persona que autoriza.",
-              "Adjuntar el formulario de autorización completo y firmado, escaneado o fotografiado.",
+              <>
+                Adjuntar el{" "}
+                <a href={DISPOSICION} className={claseLinkTexto}>
+                  formulario de autorización
+                </a>{" "}
+                (Anexo III de la disposición) completo y firmado, escaneado o fotografiado.
+              </>,
               "La persona que autoriza debe responder al acuse de recibo con la palabra “Confirmo”. Sin esa respuesta, la inscripción no está completa.",
             ].map((paso, i) => (
               <li key={i} className="grid grid-cols-[2rem_1fr] py-3">
@@ -193,7 +210,11 @@ export default function CertamenJulioMochiLeitePage() {
             </a>
           </p>
           <p className="text-base text-gray-600">
-            Esta es una síntesis. Rigen las bases y condiciones aprobadas por la Disposición IPES “FA” N° 537/2026.
+            Esta es una síntesis. Rigen las bases y condiciones aprobadas por la{" "}
+            <a href={DISPOSICION} className={claseLinkTexto}>
+              Disposición IPES “FA” N° 537/2026
+            </a>
+            .
           </p>
         </Seccion>
 
@@ -201,7 +222,7 @@ export default function CertamenJulioMochiLeitePage() {
           <p>
             <Link
               href="/certamen-nini-bernardello"
-              className="p-0! text-black underline decoration-black/30 underline-offset-[0.2em] transition-colors hover:decoration-black"
+              className={claseLinkTexto}
             >
               1er Certamen Provincial de Literatura Niní Bernardello
             </Link>
